@@ -28,7 +28,7 @@ Every feature can be toggled independently from the MisterTube popup, live (no r
 
 1. Download or clone this repository:
    ```bash
-   git clone https://github.com/Prarambha369/MisterTube-V3.git
+   git clone https://github.com/NextEra-Development/MisterTube-V3.git
    cd MisterTube-V3
    ```
 2. Open your browser and go to `chrome://extensions/`

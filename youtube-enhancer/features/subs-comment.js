@@ -14,6 +14,8 @@
 
     let observer = null;
     let hiddenNodes = new Set();
+    let activeGeneration = 0;
+    let cancelWait = null;
 
     // V2 visibility discipline: only hide nodes that are actually connected
     // and visible, so lazy SPA mounts don't trigger off-screen work.
@@ -29,7 +31,7 @@
     }
 
     // V2 waitForElement: poll for a selector with a timeout (MutationObserver).
-    function waitForElement(selector, timeoutMs) {
+    function waitForElement(selector, timeoutMs, isActive) {
         return new Promise((resolve) => {
             const existing = document.querySelector(selector);
             if (existing) {
@@ -42,13 +44,17 @@
                 settled = true;
                 poller.disconnect();
                 clearTimeout(timeout);
+                if (cancelWait === cancel) cancelWait = null;
                 resolve(element);
             };
             const poller = new MutationObserver(() => {
+                if (!isActive()) { finish(null); return; }
                 const element = document.querySelector(selector);
                 if (element) finish(element);
             });
+            const cancel = () => finish(null);
             const timeout = setTimeout(() => finish(null), timeoutMs);
+            cancelWait = cancel;
             poller.observe(document.documentElement, {
                 childList: true,
                 subtree: true
@@ -75,7 +81,9 @@
 
         // V2 setupUI pattern: wait (bounded) for the comments surface, then hide it.
         // The MutationObserver covers surfaces that mount after the wait fires.
-        waitForElement('#comments', 15000).then(() => {
+        const generation = ++activeGeneration;
+        waitForElement('#comments', 15000, () => generation === activeGeneration).then(() => {
+            if (generation !== activeGeneration) return;
             disableComments();
             observeChanges();
         });
@@ -118,6 +126,12 @@
 
     // Cleanup function for when feature is disabled — show comments again.
     function cleanup() {
+        activeGeneration++;
+        if (cancelWait) {
+            const cancel = cancelWait;
+            cancelWait = null;
+            cancel();
+        }
         if (observer) {
             observer.disconnect();
             observer = null;

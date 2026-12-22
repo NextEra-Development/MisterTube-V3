@@ -73,7 +73,7 @@ Contributions are welcome!
 3. Make your changes and run the checks:
    ```bash
    node --check youtube-enhancer/*.js youtube-enhancer/features/*.js
-   node --test youtube-enhancer/tests/
+   node --test youtube-enhancer/tests/*.test.js
    python3 -c "import json; json.load(open('youtube-enhancer/manifest.json'))"
    ```
 4. Commit with a descriptive message (`feat: ...`, `fix: ...`, `docs: ...`)

@@ -9,6 +9,7 @@
     let wrapped = false;
     let initTimer = null;
     let feedObserver = null;
+    const hiddenElements = new Map();
 
     function init() {
         console.log('YouTube Enhancer: Initializing shortsblock feature');
@@ -27,6 +28,19 @@
         return cleanup;
     }
 
+    // Remember original inline styles so cleanup can restore them exactly.
+    function hideElement(el, props) {
+        let originals = hiddenElements.get(el);
+        if (!originals) {
+            originals = new Map();
+            hiddenElements.set(el, originals);
+        }
+        Object.entries(props).forEach(([prop, value]) => {
+            if (!originals.has(prop)) originals.set(prop, el.style.getPropertyValue(prop));
+            el.style.setProperty(prop, value, 'important');
+        });
+    }
+
     // (Homepage + search + suggested) — CSS alone can't catch YouTube's SPA
     // re-renders, so sweep for Shorts nodes that appear lazily and hide them.
     function hideShortsInFeed() {
@@ -34,21 +48,23 @@
         document.querySelectorAll('#guide ytd-guide-entry-renderer, #guide tp-yt-paper-item').forEach(el => {
             const link = el.querySelector('a[href="/feed/shorts"]');
             if (el.getAttribute('aria-label') === 'Shorts' || link) {
-                el.style.setProperty('display', 'none', 'important');
-                el.style.setProperty('margin', '0', 'important');
-                el.style.setProperty('padding', '0', 'important');
-                el.style.setProperty('height', '0', 'important');
-                el.style.setProperty('min-height', '0', 'important');
+                hideElement(el, {
+                    display: 'none',
+                    margin: '0',
+                    padding: '0',
+                    height: '0',
+                    'min-height': '0'
+                });
             }
         });
         const guide = document.getElementById('guide');
-        if (guide) guide.style.setProperty('gap', '0', 'important');
+        if (guide) hideElement(guide, { gap: '0' });
 
         // Hide homepage shelves + grid cards that link to /shorts/
         document.querySelectorAll('ytd-rich-item-renderer, ytd-video-renderer, ytd-rich-shelf-renderer').forEach(el => {
             const shortsLink = el.querySelector('a[href*="/shorts/"]');
             if (shortsLink) {
-                el.style.setProperty('display', 'none', 'important');
+                hideElement(el, { display: 'none' });
             }
         });
 
@@ -124,6 +140,13 @@
             feedObserver.disconnect();
             feedObserver = null;
         }
+        hiddenElements.forEach((originals, el) => {
+            originals.forEach((value, prop) => {
+                if (value === '') el.style.removeProperty(prop);
+                else el.style.setProperty(prop, value);
+            });
+        });
+        hiddenElements.clear();
         // Restore the exact original History API methods
         history.pushState = originalPushState;
         history.replaceState = originalReplaceState;

@@ -5,8 +5,8 @@ body.youtube-enhancer-enabled.youtube-enhancer-feature-sblock ytd-guide-entry-re
   display: none !important;
 }
 
-/* Hide Shorts tab (3rd tab) */
-body.youtube-enhancer-enabled.youtube-enhancer-feature-sblock yt-tab-shape.yt-tab-shape-wiz--host-clickable.yt-tab-shape-wiz:nth-of-type(3) {
+/* Hide the Shorts tab on a channel page */
+body.youtube-enhancer-enabled.youtube-enhancer-feature-sblock yt-tab-shape[tab-title="Shorts"] {
   display: none !important;
 }
 
@@ -65,8 +65,9 @@ body.youtube-enhancer-enabled.youtube-enhancer-feature-sblock #page-wrapper {
   margin-left: 0 !important;
 }
 
-/* Hide Shorts in search results */
-body.youtube-enhancer-enabled.youtube-enhancer-feature-sblock ytd-video-renderer:has(a[href^="/shorts/"]) {
+/* Hide Shorts in search results, single ones and whole shelves */
+body.youtube-enhancer-enabled.youtube-enhancer-feature-sblock ytd-video-renderer:has(a[href^="/shorts/"]),
+body.youtube-enhancer-enabled.youtube-enhancer-feature-sblock grid-shelf-view-model:has(a[href*="/shorts/"]) {
   display: none !important;
 }
 
@@ -82,30 +83,19 @@ body.youtube-enhancer-enabled.youtube-enhancer-feature-sblock ytd-reel-shelf-ren
 }
 
 /* Hide video thumbnail timestamps */
-body.youtube-enhancer-enabled.youtube-enhancer-feature-sblock ytd-thumbnail-overlay-time-status-renderer.ytd-thumbnail.style-scope {
+body.youtube-enhancer-enabled.youtube-enhancer-feature-sblock ytd-thumbnail-overlay-time-status-renderer.ytd-thumbnail.style-scope,
+body.youtube-enhancer-enabled.youtube-enhancer-feature-sblock yt-thumbnail-bottom-overlay-view-model yt-thumbnail-badge-view-model {
   display: none !important;
 }
 
-/* Hide rich sections in the grid (often contains shorts, ads or promoted content) */
-body.youtube-enhancer-enabled.youtube-enhancer-feature-sblock ytd-rich-section-renderer.ytd-rich-grid-renderer.style-scope {
+/* Hide rich sections in the grid (often contains shorts, ads or promoted content).
+   The "Try searching to get started" notice stays: without it a new visitor sees an empty page. */
+body.youtube-enhancer-enabled.youtube-enhancer-feature-sblock ytd-rich-section-renderer.ytd-rich-grid-renderer.style-scope:not(:has(ytd-feed-nudge-renderer)) {
   display: none !important;
 }
 
 /* Hide shorts player when accessed directly */
-body.youtube-enhancer-enabled.youtube-enhancer-feature-sblock ytd-shorts, ytd-reel-video-renderer {
+body.youtube-enhancer-enabled.youtube-enhancer-feature-sblock ytd-shorts,
+body.youtube-enhancer-enabled.youtube-enhancer-feature-sblock ytd-reel-video-renderer {
   display: none !important;
-}
-
-/* Show message instead */
-body.youtube-enhancer-enabled.youtube-enhancer-feature-sblock ytd-shorts:after {
-  content: "Shorts have been blocked by YouTube Enhancer";
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 300px;
-  font-size: 18px;
-  color: var(--yt-text-primary, #fff);
-  background: var(--enhancer-bg-dark, #202124);
-  border-radius: var(--border-radius-md, 8px);
-  margin: 20px 0;
 }

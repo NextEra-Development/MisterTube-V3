@@ -1,6 +1,8 @@
-# MisterTube (YouTube Enhancer)
+# MisterTube
 
-A lightweight, privacy-respecting, open-source browser extension that cleans up YouTube and puts you back in control of what you watch — **no accounts, no tracking, no data leaves your browser**.
+A lightweight, privacy-respecting, open-source browser extension that cleans up YouTube and puts you back in control of what you watch — **no accounts, no tracking**.
+
+Website with a demo: **https://mistertube.edittube.tech**
 
 ![MisterTube Logo](youtube-enhancer/icons/icon128.png)
 
@@ -14,13 +16,13 @@ Every feature can be toggled independently from the MisterTube popup, live (no r
 
 | Feature | What it does |
 | --- | --- |
-| 🎬 **VidPlayz** | Cleaner video player: rounded corners, centered layout, hidden ad banners and promotional shelves, playlist-friendly layout — along with 1-click **Focus Mode** and a **speed dropdown (0.5x–2x)** in the player controls |
+| 🎬 **VidPlayz** | Cleaner video player: rounded corners, centered layout, hidden ad banners, playlist-friendly layout — along with 1-click **Focus Mode** and a **speed dropdown (0.5x–2x)** in the player controls. On the homepage it also hides the menu button, the side menu and the shelves between the videos |
 | 💬 **Disable Comments** | Removes the comments section as a whole while enabled; turn it off and comments come straight back |
-| ⛔ **Shortz Block** | Hides Shorts everywhere — sidebar, tabs, homepage shelf, search results — and redirects any `/shorts/` page back to the homepage |
+| ⛔ **Shortz Block** | Hides Shorts in the sidebar, channel tabs, homepage shelf, watch page and search results, and redirects any `/shorts/` page back to the homepage. It also hides the homepage side menu and the time stamps on the video pictures |
 | 🖼️ **Show video frames** | Replaces carefully engineered uploader thumbnails with a plain still frame from the video, so you browse based on what a video actually is. Toggle off to restore the original thumbnails instantly |
 | 🚀 **Performance** | No persistent background page, no tracking scripts, no page-context injection — just a lightweight service worker and Chrome's CSP-safe content-script APIs |
 
-**Sidebar recommendation cleanup:** on ordinary watch pages the right-hand recommendations rail is hidden and the video is centered; open a URL with a playlist (`&list=`) and the rail returns so you can manage the queue.
+**Sidebar recommendation cleanup:** on ordinary watch pages the right-hand recommendations rail is hidden and the video is centered; open a URL with a playlist (`&list=`) and the rail returns so you can manage the queue. Focus mode hides it there too.
 
 ---
 
@@ -36,7 +38,7 @@ Every feature can be toggled independently from the MisterTube popup, live (no r
 4. Click **Load unpacked** and select the `youtube-enhancer/` folder
 5. Open a fresh YouTube tab and click the MisterTube icon to pick your features
 
-> Works in any Chromium browser: **Chrome, Edge, Brave, Opera, Vivaldi**. Firefox uses a different extension API and is not supported in this repository.
+> Works in any Chromium browser: **Chrome, Edge, Brave, Opera, Vivaldi**. Firefox has its own edition: [MisterTube-V2](https://github.com/NextEra-Development/MisterTube-V2).
 
 ---
 
@@ -44,7 +46,7 @@ Every feature can be toggled independently from the MisterTube popup, live (no r
 
 Once installed, toggling the master switch (**Extension Status**) off disables everything at once (YouTube becomes 100% stock). Each feature card acts independently:
 
-- **Focus mode** — click the eye icon in the player controls to dim the page and center the video
+- **Focus mode** — click the eye icon in the player controls to dim the page around the video
 - **Speed control** — click the speed button (reads `1x`) in the player controls, then pick a speed from the dropdown
 - **Disable Comments / Shortz Block / Show video frames** — flip the popup switch; changes apply immediately, and turning a feature off restores the original page state
 
@@ -90,10 +92,9 @@ youtube-enhancer/
 ├── manifest.json          # Extension configuration (MV3)
 ├── content.js             # Feature loader: reads settings, applies feature
 │                          # body-class CSS gates, enables/disables live
-├── background.js          # MV3 service worker: seeds defaults on install,
-│                          # relays popup tab-reload messages
+├── background.js          # MV3 service worker: seeds defaults on install
 ├── popup.html             # Popup UI (master switch + feature cards)
-├── popup.js               # Popup storage writes
+├── popup.js               # Popup storage writes and status line
 ├── popup_styles.css       # Popup styles
 ├── features/
 │   ├── vidplayer.js       # Enhanced video player (focus mode, speed, grid)
@@ -103,8 +104,9 @@ youtube-enhancer/
 │   ├── subs-comment.js    # Disable Comments (removes comments entirely)
 │   ├── subs-comment.css   # Comments section rules
 │   └── thumbnails.js      # Show video frames (frame swap with full restore)
-├── tests/
-│   └── thumbnails.test.js # Unit tests (standard library, no dependencies)
+├── tests/                 # Unit tests (standard library, no dependencies)
+│   ├── shortsblock.test.js
+│   └── thumbnails.test.js
 └── icons/                 # Extension icons (16 / 32 / 48 / 128)
 ```
 

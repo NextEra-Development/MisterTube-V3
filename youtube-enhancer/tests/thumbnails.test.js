@@ -89,7 +89,7 @@ function loadModule(images, { features = { thumbnails: true }, extensionEnabled 
 describe('frameUrl', () => {
   it('builds mqdefault URL', () => {
     const { api } = loadModule([]);
-    assert.equal(api.frameUrl('dQw4w9WgXcQ'), 'https://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg');
+    assert.equal(api.frameUrl('dQw4w9WgXcQ'), 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hq720_2.jpg');
   });
 });
 
@@ -123,22 +123,39 @@ describe('swap/restore round-trip', () => {
     const img = makeImg({ href: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', src: original });
     const { api } = loadModule([img]);
     api.init();
-    assert.equal(img.src, 'https://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg');
+    assert.equal(img.src, 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hq720_2.jpg');
     assert.equal(img.dataset.originalSrc, original);
     api.cleanup();
     assert.equal(img.src, original);
     assert.equal(img.dataset.thumbSwapped, undefined);
   });
 
-  it('restores original after hqdefault fallback fails', () => {
+  it('treats the grey 120 pixel picture as a missing frame, and does not ask again', () => {
+    const original = 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg';
+    const img = makeImg({ href: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', src: original });
+    const { api } = loadModule([img]);
+    api.init();
+    img.naturalWidth = 1280;
+    img.onload();
+    assert.equal(img.src, 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hq720_2.jpg');
+    img.naturalWidth = 120;
+    img.onload();
+    assert.equal(img.src, 'https://i.ytimg.com/vi/dQw4w9WgXcQ/mq2.jpg');
+    img.onload();
+    assert.equal(img.src, original);
+    api._sweep();
+    assert.equal(img.src, original);
+  });
+
+  it('restores original after both frames fail', () => {
     const original = 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg';
     const img = makeImg({ href: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', src: original });
     const { api } = loadModule([img]);
     api.init();
     assert.equal(typeof img.onerror, 'function');
-    img.onerror(); // mq error -> hq fallback
-    assert.equal(img.src, 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg');
-    img.onerror(); // hq error -> restore
+    img.onerror(); // large frame fails -> small frame
+    assert.equal(img.src, 'https://i.ytimg.com/vi/dQw4w9WgXcQ/mq2.jpg');
+    img.onerror(); // small frame fails -> restore
     assert.equal(img.src, original);
   });
 
@@ -180,7 +197,7 @@ describe('swap/restore round-trip', () => {
     img.srcset = '';
     const { api } = loadModule([img]);
     api.init();
-    assert.equal(img.src, 'https://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg');
+    assert.equal(img.src, 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hq720_2.jpg');
     api.cleanup();
     assert.equal(img.hasAttribute('srcset'), false);
   });
@@ -194,7 +211,7 @@ describe('swap/restore round-trip', () => {
     assert.equal(img.dataset.thumbSwapped, undefined);
     img._rect = { width: 320, height: 180 };
     api._sweep();
-    assert.equal(img.src, 'https://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg');
+    assert.equal(img.src, 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hq720_2.jpg');
     api.cleanup();
     assert.equal(img.src, original);
   });

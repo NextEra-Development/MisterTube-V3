@@ -1,391 +1,314 @@
-/* popup_styles.css */
+/* The MisterTube popup.
+   The websites draw their demo popup with a copy of this file, so every rule starts at .mt-pop. */
+.mt-pop {
+    --mt-mint: #60f5ac;
+    --mt-sky: #60d5f5;
+    --mt-red: #ff9b9b;
+    --mt-dark: #1c1d20;
+    --mt-line: #8d949b;
+    --mt-soft: #c5cad0;
 
-/* =======================================
-   VARIABLES AND BASE STYLES
-   ======================================= */
-:root {
-    --primary-color: #60f5ac;
-    --secondary-color: #60f5f5;
-    --background-color: #202124;
-    --text-color: #ffffff;
-    --danger-color: #cc0000;
-    --danger-hover: #ff0000;
-    --inactive-color: #f56060;
-    --success-color: #4caf50;
-    --warning-color: #ff9800;
-    --error-color: #f44336;
-    --processing-color: #2196f3;
-
-    --disabled-opacity: 0.6;
-    --border-radius: 8px;
-    --transition-speed: 0.3s;
-
-    --gradient-bg: linear-gradient(135deg, #181818 0%, #202124 100%);
-    --card-bg: rgba(255, 255, 255, 0.05);
-    --card-hover: rgba(255, 255, 255, 0.1);
-    --accent-pink: #ff5c8d;
-    --accent-green: #60f5ac;
-    --accent-blue: #60d5f5;
-}
-
-/* =======================================
-   GENERAL LAYOUT
-   ======================================= */
-body {
+    box-sizing: border-box;
     width: 320px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--gradient-bg);
-    color: var(--text-color);
+    padding: 14px;
+    background: linear-gradient(135deg, #181818 0%, #202124 100%);
+    color: #ffffff;
+    font: 400 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    text-align: left;
+}
+
+.mt-pop *,
+.mt-pop *::before,
+.mt-pop *::after {
+    box-sizing: border-box;
+}
+
+.mt-pop .mt-name,
+.mt-pop .mt-version,
+.mt-pop .mt-status,
+.mt-pop .mt-foot {
     margin: 0;
-    padding: 0;
-    transition: all var(--transition-speed) ease;
+    max-width: none;
 }
 
-.container {
-    padding: 20px;
-    transition: all var(--transition-speed) ease;
-}
-
-button, input[type="checkbox"] {
-    transition: all 0.2s ease;
-}
-
-/* =======================================
-   HEADER STYLING
-   ======================================= */
-.header {
+/* Name, version, gear */
+.mt-pop .mt-head {
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin-bottom: 20px;
-    position: relative;
-    overflow: hidden;
-    border-radius: 12px;
-    padding: 15px;
-    background: rgba(0, 0, 0, 0.2);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    gap: 12px;
+    margin-bottom: 14px;
 }
 
-.header::before {
-    content: "";
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: linear-gradient(
-            to right,
-            transparent,
-            rgba(255, 255, 255, 0.1),
-            transparent
-    );
-    transform: rotate(45deg);
-    animation: shine 3s infinite;
-}
-
-.header-icon {
-    width: 55px;
-    height: 55px;
+.mt-pop .mt-icon {
+    display: block;
+    width: 52px;
+    height: 52px;
     border-radius: 14px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    transition: transform 0.3s ease;
-    z-index: 1;
+    background: linear-gradient(160deg, var(--mt-mint), var(--mt-sky));
 }
 
-.header-icon:hover {
-    transform: scale(1.05) rotate(5deg);
-}
-
-.header-text {
-    z-index: 1;
-}
-
-.header-title {
-    margin: 0;
-    color: var(--text-color);
+.mt-pop .mt-name {
+    color: #ffffff;
     font-size: 22px;
-    font-weight: 600;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
 }
 
-.header-version {
+.mt-pop .mt-version {
+    color: var(--mt-soft);
     font-size: 12px;
-    opacity: 0.7;
-    margin: 2px 0 0;
 }
 
-.settings-icon {
+.mt-pop .mt-gear {
+    display: grid;
+    place-items: center;
     width: 44px;
     height: 44px;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--mt-sky);
     cursor: pointer;
-    transition: transform 0.3s ease; /* Smooth rotation */
-    fill: var(--accent-blue); /* Match feature card SVGs */
+    transition: background-color 0.18s ease, color 0.18s ease, scale 0.18s ease;
 }
 
-.settings-icon:hover {
-    transform: rotate(360deg);
+.mt-pop .mt-gear svg {
+    transition: rotate 0.18s ease;
 }
 
-/* =======================================
-   FEATURE CARDS
-   ======================================= */
-.feature-cards {
+.mt-pop .mt-gear:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.mt-pop .mt-gear:active {
+    scale: 0.94;
+}
+
+.mt-pop .mt-gear[aria-expanded="true"] {
+    border-color: var(--mt-sky);
+}
+
+.mt-pop .mt-gear[aria-expanded="true"] svg {
+    rotate: 45deg;
+}
+
+/* Two columns of cards. The whole card is the switch. */
+.mt-pop .mt-cards {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 20px;
-}
-
-.feature-card {
-    background: var(--card-bg);
-    border-radius: 12px;
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    transition: all 0.3s ease;
-    cursor: pointer;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-}
-
-.feature-card:hover {
-    background: var(--card-hover);
-    transform: translateY(-5px);
-    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
-}
-
-.feature-card svg {
-    width: 24px;
-    height: 24px;
-    margin-bottom: 8px;
-    fill: var(--accent-blue);
-}
-
-.feature-title {
-    font-size: 13px;
-    font-weight: 500;
-    margin: 0;
-}
-
-/* =======================================
-   TOGGLE CONTAINER
-   ======================================= */
-.toggle-container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: var(--card-bg);
-    padding: 15px;
-    border-radius: var(--border-radius);
-    transition: all 0.3s ease;
-    margin-bottom: 15px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-}
-
-.toggle-container:hover {
-    background: var(--card-hover);
-}
-
-#toggle-label {
-    font-weight: 500;
-    color: var(--text-color);
-}
-
-/* =======================================
-   STATUS TEXT
-   ======================================= */
-#statusText {
-    text-align: center;
-    padding: 12px;
-    border-radius: 12px;
-    background: var(--card-bg);
-    margin-bottom: 15px;
-    font-size: 14px;
-    font-weight: 500;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    position: relative;
-    overflow: hidden;
-    color: var(--text-color); /* Ensure text is visible */
-}
-
-/* Status Indicators */
-.status-active {
-    color: var(--success-color);
-    font-weight: bold;
-}
-
-.status-inactive {
-    color: var(--inactive-color);
-}
-
-.status-warning {
-    color: var(--warning-color);
-    font-style: italic;
-}
-
-.status-error {
-    color: var(--error-color);
-    font-weight: bold;
-}
-
-.status-success {
-    color: var(--success-color);
-}
-
-.status-processing {
-    color: var(--processing-color);
-    font-style: italic;
-}
-
-#statusText.status-active::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(to right, var(--accent-green), var(--accent-blue));
-    animation: pulse 2s infinite;
-}
-
-/* =======================================
-   ACTION BUTTONS
-   ======================================= */
-.actions {
-    display: flex;
     gap: 10px;
-    margin-top: 10px;
+    margin-bottom: 10px;
 }
 
-.action-button {
-    flex: 1;
+.mt-pop .mt-cards[hidden] {
+    display: none;
+}
+
+.mt-pop .mt-card,
+.mt-pop .mt-main {
+    position: relative;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
-    background: var(--card-bg);
-    color: var(--text-color);
-    border: none;
-    border-radius: 10px;
-    padding: 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
     cursor: pointer;
-    font-size: 13px;
-    font-weight: 500;
-    transition: all 0.3s ease;
-    font-family: inherit;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.18s ease, opacity 0.18s ease;
 }
 
-.action-button:hover {
-    background: var(--card-hover);
-    transform: translateY(-3px);
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
-}
-
-/* =======================================
-   FOOTER
-   ======================================= */
-footer {
+.mt-pop .mt-card {
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 88px;
+    padding: 12px 6px;
     text-align: center;
-    font-size: 12px;
-    padding: 15px;
-    background: rgba(0, 0, 0, 0.2);
-    margin-top: 10px;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-footer a {
-    color: var(--accent-blue);
-    text-decoration: none;
-    transition: color 0.3s ease;
+.mt-pop .mt-main {
+    justify-content: space-between;
+    min-height: 60px;
+    padding: 10px 14px;
 }
 
-footer a:hover {
-    color: var(--accent-green);
-    text-decoration: underline;
+.mt-pop .mt-card:hover,
+.mt-pop .mt-main:hover {
+    background: rgba(255, 255, 255, 0.11);
 }
 
-/* =======================================
-   ENHANCED TOGGLE SWITCH
-   ======================================= */
-.switch {
+.mt-pop .mt-title {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.mt-pop .mt-main .mt-title {
+    font-size: 14px;
+}
+
+/* The real checkbox lies over the whole card. The drawn switch below it shows the state. */
+.mt-pop input {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+}
+
+.mt-pop .mt-switch {
     position: relative;
-    display: inline-block;
-    width: 50px;
-    height: 26px;
+    display: block;
+    flex: none;
+    width: 68px;
+    height: 32px;
+    padding: 0 9px;
+    border: 2px solid var(--mt-line);
+    border-radius: 16px;
+    background: transparent;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 28px;
+    text-align: right;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 
-.slider {
-    position: absolute;
-    cursor: pointer;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: #444; /* Default/off state */
-    transition: background-color 0.4s; /* Smooth color transition */
-    border-radius: 34px;
-    overflow: hidden;
+.mt-pop .mt-switch::after {
+    content: "Off";
 }
 
-.slider:before {
+.mt-pop .mt-knob {
     position: absolute;
-    content: "";
-    height: 20px;
-    width: 20px;
+    top: 3px;
     left: 3px;
-    bottom: 3px;
-    background-color: white;
-    transition: transform 0.4s; /* Smooth knob movement */
+    width: 22px;
+    height: 22px;
     border-radius: 50%;
-    z-index: 2;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    background: var(--mt-line);
+    transition: translate 0.18s ease, background-color 0.18s ease;
 }
 
-input:checked + .slider {
-    background-color: var(--accent-green, #28a745); /* On state with fallback */
+/* Two leaves, like the ones on the head in the icon, grow on a switch that is on */
+.mt-pop .mt-knob svg {
+    position: absolute;
+    bottom: calc(100% - 3px);
+    left: -1px;
+    width: 24px;
+    height: 15px;
+    transform: scale(0);
+    transform-origin: 50% 100%;
+    transition: transform 0.18s ease;
 }
 
-input:checked + .slider:before {
-    transform: translateX(24px); /* Move knob to the right */
+.mt-pop input:checked ~ .mt-switch {
+    border-color: var(--mt-mint);
+    background: var(--mt-mint);
+    color: var(--mt-dark);
+    text-align: left;
 }
 
-/* Hover effect for better UX */
-.switch:hover .slider {
-    opacity: 0.9;
+.mt-pop input:checked ~ .mt-switch::after {
+    content: "On";
 }
 
-/* Disabled controls */
-input:disabled + .slider,
-.disabled {
-    opacity: var(--disabled-opacity, 0.5); /* Fallback opacity */
+.mt-pop input:checked ~ .mt-switch .mt-knob {
+    translate: 36px 0;
+    background: var(--mt-dark);
+}
+
+.mt-pop input:checked ~ .mt-switch .mt-knob svg {
+    transform: none;
+}
+
+.mt-pop input:disabled {
     cursor: not-allowed;
 }
 
-/* Ensure input is hidden but functional */
-input {
-    position: absolute;
-    opacity: 0;
-    width: 0;
-    height: 0;
+.mt-pop input:disabled ~ .mt-switch,
+.mt-pop .mt-title:has(~ input:disabled) {
+    opacity: 0.45;
 }
 
-/* =======================================
-   ANIMATIONS
-   ======================================= */
-@keyframes shine {
-    0% { transform: translateX(-100%) rotate(45deg); }
-    50% { transform: translateX(100%) rotate(45deg); }
-    100% { transform: translateX(-100%) rotate(45deg); }
+/* Keyboard */
+.mt-pop input:focus-visible {
+    border-radius: 12px;
+    outline: 3px solid var(--mt-sky);
+    outline-offset: -3px;
+    opacity: 1;
+    appearance: none;
+    background: none;
 }
 
-@keyframes pulse {
-    0%, 100% { opacity: 0.6; }
-    50% { opacity: 1; }
+.mt-pop .mt-gear:focus-visible,
+.mt-pop .mt-foot a:focus-visible {
+    outline: 3px solid var(--mt-sky);
+    outline-offset: 2px;
 }
 
-/* Pulse animation for container */
-.pulse {
-    animation: pulse 0.3s ease;
+/* Status line: the mark has a shape too, full for on and hollow for off */
+.mt-pop .mt-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    margin-top: 10px;
+    color: var(--mt-soft);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.mt-pop .mt-status::before {
+    content: "";
+    width: 11px;
+    height: 11px;
+    flex: none;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+}
+
+.mt-pop .mt-status[data-state="active"] {
+    color: var(--mt-mint);
+}
+
+.mt-pop .mt-status[data-state="active"]::before {
+    background: currentColor;
+}
+
+.mt-pop .mt-status[data-state="inactive"],
+.mt-pop .mt-status[data-state="error"] {
+    color: var(--mt-red);
+}
+
+.mt-pop .mt-foot {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--mt-soft);
+    font-size: 12px;
+    line-height: 44px;
+    text-align: center;
+}
+
+.mt-pop .mt-foot a {
+    display: inline-block;
+    padding: 0 4px;
+    color: var(--mt-sky);
+    text-decoration: none;
+}
+
+.mt-pop .mt-foot a:hover {
+    color: var(--mt-mint);
+    text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mt-pop * {
+        transition: none !important;
+    }
 }

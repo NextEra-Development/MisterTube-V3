@@ -1,201 +1,73 @@
-const CONFIG = {
-    STATUS_UPDATE_DELAY: 2000,
-    DEFAULT_ENABLED: true,
-    ANIMATION_DURATION: 300,
-    FEATURES: [
-        "vid",
-        "subsComment",
-        "sblock",
-        "thumbnails"
-    ]
-};
+// popup.js
+// The popup only writes storage. content.js sees the change and applies it to
+// the open YouTube tabs, without a reload.
+'use strict';
 
-document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('currentYear').textContent = new Date().getFullYear();
+const STATUS_UPDATE_DELAY = 2000;
 
-    const toggle = document.getElementById('toggleSwitch');
-    const statusText = document.getElementById('statusText');
-    const container = document.querySelector('.container');
-    const settingsIcon = document.getElementById('openSettings');
-    const settingsPanel = document.getElementById('settings');
+const mainSwitch = document.getElementById('toggleSwitch');
+const featureSwitches = [...document.querySelectorAll('.feature-toggle')];
+const statusText = document.getElementById('statusText');
+const gear = document.getElementById('openSettings');
+const cards = document.getElementById('settings');
+let statusTimer = null;
 
-    settingsPanel.style.display = 'none';
+document.getElementById('version').textContent = `v${chrome.runtime.getManifest().version}`;
+document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-    let isProcessingAction = false;
+function showStatus(message, state) {
+    clearTimeout(statusTimer);
+    statusText.textContent = message;
+    statusText.dataset.state = state;
+}
 
-    settingsIcon.addEventListener('click', () => {
-        if (settingsPanel.style.display === 'none') {
-            settingsPanel.style.display = 'block';
-            loadFeatureStates();
-        } else {
-            settingsPanel.style.display = 'none';
-        }
-    });
+function showMainStatus() {
+    const on = mainSwitch.checked;
+    showStatus(on ? 'Extension is Active' : 'Extension is Inactive', on ? 'active' : 'inactive');
+}
 
-    function loadFeatureStates() {
-        // Get feature toggles
-        const featureToggles = document.querySelectorAll('.feature-toggle');
-        featureToggles.forEach(toggle => {
-            const feature = toggle.dataset.feature;
-            chrome.storage.sync.get([feature], (result) => {
-                toggle.checked = result[feature] !== false;
-                toggle.disabled = !isExtensionEnabled;
-            });
-        });
-    }
-
-    // V2 pattern: popup writes storage, the background relays a tab reload
-    // (if the user wants an immediate re-apply), and content.js picks up
-    // the state via chrome.storage.onChanged (no tab messaging, no
-    // chrome.scripting fallback — that fallback injected a lone content.js
-    // without the feature registry and caused the "Receiving end does
-    // not exist" / "Failed to inject" loop).
-    function reloadYouTubeTabs() {
-        try {
-            chrome.runtime.sendMessage({ action: 'reloadYouTubeTabs' }, () => {
-                void chrome.runtime.lastError;
-            });
-        } catch (_) { /* storage write already landed; reload is best-effort */ }
-    }
-
-    // Toggle event handlers for feature toggles
-    document.querySelectorAll('.feature-toggle').forEach(toggle => {
-        toggle.addEventListener('change', async (e) => {
-            if (isProcessingAction) return;
-            isProcessingAction = true;
-            try {
-
-            const feature = e.target.dataset.feature;
-            const isEnabled = e.target.checked;
-
-            console.log(`Toggle ${feature}:`, isEnabled);
-
-            const storageUpdate = {};
-            storageUpdate[feature] = isEnabled;
-
-            await chrome.storage.sync.set(storageUpdate);
-
-            // V2 bridge: content.js reacts via storage.onChanged (no reload
-            // needed); background reload stays best-effort for stale tabs.
-            reloadYouTubeTabs();
-
-            const featureName = document.querySelector(`.feature-card.${feature} .feature-title`)?.textContent || feature;
-            updateStatus(
-                statusText,
-                `${featureName} ${isEnabled ? 'enabled' : 'disabled'}`,
-                'success'
-            );
-
-            setTimeout(() => {
-                updateStatus(
-                    statusText,
-                    isExtensionEnabled ? 'Extension is Active 🟢' : 'Extension is Inactive 🔴',
-                    isExtensionEnabled ? 'active' : 'inactive'
-                );
-            }, CONFIG.STATUS_UPDATE_DELAY);
-
-            } finally {
-                isProcessingAction = false;
-            }
-        });
-    });
-
-    // Main extension toggle handler
-    toggle.addEventListener('change', async () => {
-        if (isProcessingAction) return;
-        isProcessingAction = true;
-        try {
-
-        const isEnabled = toggle.checked;
-        applyPulseAnimation(container);
-
-        await chrome.storage.sync.set({ extensionEnabled: isEnabled });
-        isExtensionEnabled = isEnabled;
-
-        // Update feature toggle states
-        document.querySelectorAll('.feature-toggle').forEach(toggle => {
-            toggle.disabled = !isEnabled;
-        });
-
-        updateStatus(
-            statusText,
-            isEnabled ? 'Extension is Active 🟢' : 'Extension is Inactive 🔴',
-            isEnabled ? 'active' : 'inactive'
-        );
-
-        // V2 bridge: content.js applies via storage.onChanged (no reload needed).
-        reloadYouTubeTabs();
-
-        } finally {
-            isProcessingAction = false;
-        }
-    });
-
-    checkYouTubeTab()
-        .then(isYouTube => {
-            if (!isYouTube) {
-                disableControls(toggle);
-                updateStatus(statusText, 'Open YouTube to use this extension', 'warning');
-                return;
-            }
-
-            initializeExtensionState(toggle, statusText);
-        })
-        .catch(error => {
-            console.error('Tab access error:', error);
-            disableControls(toggle);
-            updateStatus(statusText, 'Error accessing tab information', 'error');
-        });
-
+gear.addEventListener('click', () => {
+    cards.hidden = !cards.hidden;
+    gear.setAttribute('aria-expanded', String(!cards.hidden));
 });
 
-// Track global extension state
-let isExtensionEnabled = true;
-
-async function checkYouTubeTab() {
-    try {
-        const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
-        const tab = tabs[0];
-        return !!tab?.url?.match(/^https?:\/\/(www\.)?youtube\.com/);
-    } catch (error) {
-        console.error('Tab check error:', error);
-        return false;
-    }
-}
-
-function initializeExtensionState(toggle, statusText) {
-    toggle.disabled = false;
-
-    // Get extension state from storage
-    chrome.storage.sync.get(['extensionEnabled'], (result) => {
-        isExtensionEnabled = result.extensionEnabled !== false;
-        toggle.checked = isExtensionEnabled;
-        updateStatus(
-            statusText,
-            isExtensionEnabled ? 'Extension is Active 🟢' : 'Extension is Inactive 🔴',
-            isExtensionEnabled ? 'active' : 'inactive'
-        );
+featureSwitches.forEach((input) => {
+    input.addEventListener('change', async () => {
+        await chrome.storage.sync.set({ [input.dataset.feature]: input.checked });
+        const name = input.closest('.mt-card').querySelector('.mt-title').textContent;
+        showStatus(`${name}: ${input.checked ? 'on' : 'off'}`, input.checked ? 'active' : 'inactive');
+        statusTimer = setTimeout(showMainStatus, STATUS_UPDATE_DELAY);
     });
+});
+
+mainSwitch.addEventListener('change', async () => {
+    featureSwitches.forEach((input) => { input.disabled = !mainSwitch.checked; });
+    await chrome.storage.sync.set({ extensionEnabled: mainSwitch.checked });
+    showMainStatus();
+});
+
+async function start() {
+    const saved = await chrome.storage.sync.get(['extensionEnabled', ...featureSwitches.map((input) => input.dataset.feature)]);
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    const onYouTube = /^https?:\/\/(www\.)?youtube\.com/.test(tab?.url || '');
+
+    mainSwitch.checked = saved.extensionEnabled !== false;
+    mainSwitch.disabled = !onYouTube;
+    featureSwitches.forEach((input) => {
+        input.checked = saved[input.dataset.feature] !== false;
+        input.disabled = !onYouTube || !mainSwitch.checked;
+    });
+    if (!onYouTube) {
+        showStatus('Open YouTube to use this extension', 'warning');
+        return;
+    }
+    showMainStatus();
+    // A tab that was open before MisterTube was installed or updated has no working content script yet.
+    chrome.tabs.sendMessage(tab.id, { action: 'ping' }).catch(() => showStatus('Refresh this YouTube tab once', 'warning'));
 }
 
-function updateStatus(statusElement, message, type) {
-    statusElement.classList.remove('status-active', 'status-inactive', 'status-warning', 'status-error', 'status-success', 'status-processing');
-    statusElement.classList.add(`status-${type}`);
-    statusElement.style.opacity = '0';
-    setTimeout(() => {
-        statusElement.textContent = message;
-        statusElement.style.opacity = '1';
-    }, 150);
-}
-
-function disableControls(toggle) {
-    toggle.disabled = true;
-    toggle.classList.add('disabled');
-}
-
-function applyPulseAnimation(element) {
-    element.classList.add('pulse');
-    setTimeout(() => {
-        element.classList.remove('pulse');
-    }, CONFIG.ANIMATION_DURATION);
-}
+start().catch((error) => {
+    console.error('MisterTube popup:', error);
+    [mainSwitch, ...featureSwitches].forEach((input) => { input.disabled = true; });
+    showStatus('Error accessing tab information', 'error');
+});

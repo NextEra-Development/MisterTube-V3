@@ -10,7 +10,8 @@
   --transition-medium: 0.3s ease;
 }
 
-body.youtube-enhancer-enabled.youtube-enhancer-feature-vid #movie_player {
+/* Player size and shape. Theater mode and full screen keep YouTube's own size. */
+body.youtube-enhancer-enabled.youtube-enhancer-feature-vid ytd-watch-flexy:not([theater]):not([fullscreen]) #movie_player {
     width: 100% !important;
     height: auto !important;
     /* Give the player a real box: height:auto alone collapsed it to 0px
@@ -25,7 +26,7 @@ body.youtube-enhancer-enabled.youtube-enhancer-feature-vid #movie_player {
     overflow: hidden !important;
 }
 
-body.youtube-enhancer-enabled.youtube-enhancer-feature-vid .html5-video-container {
+body.youtube-enhancer-enabled.youtube-enhancer-feature-vid ytd-watch-flexy:not([theater]):not([fullscreen]) .html5-video-container {
     width: 100% !important;
     height: 100% !important;
     border-radius: 10px !important;
@@ -35,20 +36,14 @@ body.youtube-enhancer-enabled.youtube-enhancer-feature-vid .html5-video-containe
     overflow: hidden !important;
 }
 
-body.youtube-enhancer-enabled.youtube-enhancer-feature-vid .video-stream {
+body.youtube-enhancer-enabled.youtube-enhancer-feature-vid ytd-watch-flexy:not([theater]):not([fullscreen]) .video-stream {
     width: 100% !important;
     height: 100% !important;
     border-radius: 10px !important;
 }
 
-body.youtube-enhancer-enabled.youtube-enhancer-feature-vid ytd-watch-flexy[theater] #player-theater-container {
-    height: auto !important;
-    max-height: 75vh !important;
-    aspect-ratio: 16 / 9 !important;
-    border-radius: 10px !important;
-}
-
 body.youtube-enhancer-enabled.youtube-enhancer-feature-vid .ytp-chrome-bottom {
+    left: 0 !important;
     width: 100% !important;
     border-radius: 0 0 10px 10px !important;
 }
@@ -83,7 +78,7 @@ body.youtube-enhancer-enabled.youtube-enhancer-feature-vid .ytp-scrubber-button 
    below so they load normally (see gated #secondary rule). */
 body.youtube-enhancer-enabled.youtube-enhancer-feature-vid ytd-app #header > ytd-rich-grid-renderer,
 body.youtube-enhancer-enabled.youtube-enhancer-feature-vid ytd-app ytd-mini-guide-renderer,
-body.youtube-enhancer-enabled.youtube-enhancer-feature-vid ytd-rich-section-renderer > ytd-rich-shelf-renderer,
+body.youtube-enhancer-enabled.youtube-enhancer-feature-vid ytd-rich-section-renderer:has(ytd-rich-shelf-renderer),
 body.youtube-enhancer-enabled.youtube-enhancer-feature-vid ytd-masthead #end,
 body.youtube-enhancer-enabled.youtube-enhancer-feature-vid ytd-menu-renderer > .yt-spec-icon-shape > div,
 body.youtube-enhancer-enabled.youtube-enhancer-feature-vid #voice-search-button > yt-button-shape,
@@ -141,20 +136,23 @@ body.youtube-enhancer-enabled.youtube-enhancer-feature-vid:not(.youtube-enhancer
     visibility: hidden !important;
     opacity: 0 !important;
 }
-body.youtube-enhancer-enabled.youtube-enhancer-feature-vid.youtube-enhancer-has-playlist #secondary {
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
+/* Focus mode: the rail goes away, also on a playlist page, and the page around the video goes dark. */
+body.youtube-enhancer-enabled.youtube-enhancer-feature-vid.youtube-enhancer-focus-mode #secondary {
+    display: none !important;
 }
-body.youtube-enhancer-enabled.youtube-enhancer-feature-vid.youtube-enhancer-has-playlist ytd-watch-next-secondary-results-renderer {
-    /* Renderer's natural display is block; forcing flex refloows children */
-    display: unset !important;
-    visibility: visible !important;
-    opacity: 1 !important;
+body.youtube-enhancer-enabled.youtube-enhancer-feature-vid.youtube-enhancer-focus-mode ytd-app {
+    background-color: #0f0f0f !important;
 }
-/* Center the primary column when the secondary rail collapses. */
-body.youtube-enhancer-enabled.youtube-enhancer-feature-vid:not(.youtube-enhancer-has-playlist) ytd-watch-flexy {
+body.youtube-enhancer-enabled.youtube-enhancer-feature-vid.youtube-enhancer-focus-mode #masthead-container,
+body.youtube-enhancer-enabled.youtube-enhancer-feature-vid.youtube-enhancer-focus-mode ytd-watch-flexy #below {
+    opacity: 0.12 !important;
+}
+/* Without the rail the video column stands in the center, never taller than 75% of the window. */
+body.youtube-enhancer-enabled.youtube-enhancer-feature-vid:is(:not(.youtube-enhancer-has-playlist), .youtube-enhancer-focus-mode) ytd-watch-flexy:not([theater]):not([fullscreen]) #columns {
     justify-content: center !important;
+}
+body.youtube-enhancer-enabled.youtube-enhancer-feature-vid:is(:not(.youtube-enhancer-has-playlist), .youtube-enhancer-focus-mode) ytd-watch-flexy:not([theater]):not([fullscreen]) #primary {
+    max-width: calc(75vh * 16 / 9) !important;
 }
 /* Never allow horizontal overflow to create an artificial right-hand gap. */
 body.youtube-enhancer-enabled.youtube-enhancer-feature-vid ytd-watch-flexy,
@@ -231,6 +229,7 @@ body.youtube-enhancer-enabled.youtube-enhancer-feature-vid .ytp-volume-panel:hov
 /* Custom buttons */
 body.youtube-enhancer-enabled.youtube-enhancer-feature-vid .youtube-enhancer-screenshot-button,
 body.youtube-enhancer-enabled.youtube-enhancer-feature-vid .youtube-enhancer-loop-button,
+body.youtube-enhancer-enabled.youtube-enhancer-feature-vid .youtube-enhancer-focus-button,
 body.youtube-enhancer-enabled.youtube-enhancer-feature-vid .youtube-enhancer-speed-button {
   opacity: 0.9;
   transition: all 0.2s ease !important;
@@ -239,7 +238,7 @@ body.youtube-enhancer-enabled.youtube-enhancer-feature-vid .youtube-enhancer-spe
   align-items: center;
   justify-content: center;
   padding: 0 8px;
-  height: 36px;
+  height: 100%;
   cursor: pointer;
   border: none;
   background: none;
@@ -257,6 +256,16 @@ body.youtube-enhancer-enabled.youtube-enhancer-feature-vid .youtube-enhancer-loo
   fill: #fff;
   width: 20px;
   height: 20px;
+}
+
+body.youtube-enhancer-enabled.youtube-enhancer-feature-vid .youtube-enhancer-focus-button svg {
+  width: 36px;
+  height: 36px;
+  flex: none;
+}
+
+body.youtube-enhancer-enabled.youtube-enhancer-feature-vid .youtube-enhancer-focus-button.active svg path {
+  fill: var(--vidplayZ-primary);
 }
 
 body.youtube-enhancer-enabled.youtube-enhancer-feature-vid .youtube-enhancer-loop-button.active svg {
@@ -292,6 +301,10 @@ body.youtube-enhancer-enabled.youtube-enhancer-feature-vid .youtube-enhancer-spe
 }
 
 body.youtube-enhancer-enabled.youtube-enhancer-feature-vid .youtube-enhancer-speed-option {
+  width: 100%;
+  border: 0;
+  background: none;
+  font-family: inherit;
   padding: 8px 16px;
   color: #fff;
   font-size: 13px;
@@ -493,7 +506,7 @@ body.youtube-enhancer-enabled.youtube-enhancer-feature-vid .ytThumbnailHoverOver
 }
 
 /* Perfect video fit in container */
-body.youtube-enhancer-enabled.youtube-enhancer-feature-vid .html5-main-video.video-stream {
+body.youtube-enhancer-enabled.youtube-enhancer-feature-vid ytd-watch-flexy:not([theater]):not([fullscreen]) .html5-main-video.video-stream {
   width: 100% !important;
   height: 100% !important;
   object-fit: contain !important;

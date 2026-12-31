@@ -106,8 +106,10 @@ youtube-enhancer/
 │   └── thumbnails.js      # Show video frames (frame swap with full restore)
 ├── tests/                 # Unit tests (standard library, no dependencies)
 │   ├── shortsblock.test.js
+│   ├── site.test.js
 │   └── thumbnails.test.js
 └── icons/                 # Extension icons (16 / 32 / 48 / 128)
+site/                      # The website, plain files without a build step
 ```
 
 **How it works:** every feature is a self-contained module exposing `init()`/`cleanup()` on `window.youtubeEnhancer`. `content.js` reads your toggles from `chrome.storage.sync`, applies a per-feature class gate on `<body>` so CSS only matches what you've enabled, and calls `init()`/`cleanup()` — so OFF always means *nothing running*, not just *hidden*.

@@ -1,0 +1,734 @@
+/* mistertube.edittube.tech. The demo has its own files: popup.v1.css and demo.v1.css. */
+@font-face {
+    font-family: "Grandstander";
+    src: url("grandstander.v1.woff2") format("woff2");
+    font-weight: 800;
+    font-display: swap;
+}
+
+:root {
+    --mint: #60f5ac;
+    --sky: #60d5f5;
+    --hoodie: #ffe894;
+    --dark: #1c1d20;
+    --soft: #c5cad0;
+    --round: clamp(36px, 6vw, 72px);
+    --side: clamp(20px, 4vw, 56px);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--dark);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    color: var(--dark);
+    font: 400 18px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.name {
+    margin: 0;
+    font-family: "Grandstander", ui-rounded, "Trebuchet MS", sans-serif;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: min(60px, 17vw);
+}
+
+h2 {
+    font-size: clamp(38px, 5.2vw, 68px);
+}
+
+h3,
+.name {
+    font-size: clamp(23px, 2.2vw, 28px);
+}
+
+p,
+ul,
+ol {
+    margin: 0;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+a {
+    color: inherit;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 2px;
+}
+
+a:hover {
+    text-decoration-thickness: 3px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--dark);
+    outline-offset: 3px;
+}
+
+.skip {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 10;
+    padding: 12px 18px;
+    border-radius: 24px;
+    background: var(--dark);
+    color: #ffffff;
+    translate: 0 -80px;
+}
+
+.skip:focus {
+    translate: none;
+}
+
+/* Colour blocks. Each one lies over the end of the block before it. */
+.block {
+    position: relative;
+    overflow-x: clip;
+    padding: clamp(56px, 7vw, 96px) var(--side) calc(clamp(56px, 6vw, 80px) + var(--round));
+}
+
+.block + .block,
+.end {
+    margin-top: calc(var(--round) * -1);
+    border-radius: var(--round) var(--round) 0 0;
+}
+
+.inner {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.first {
+    padding-top: 24px;
+    background: var(--mint);
+}
+
+.switches {
+    background: var(--dark);
+    color: #ffffff;
+}
+
+.install {
+    background: var(--hoodie);
+}
+
+.facts {
+    background: var(--sky);
+}
+
+.end {
+    padding-bottom: 56px;
+    background: var(--dark);
+    color: #ffffff;
+}
+
+.switches :focus-visible,
+.end :focus-visible {
+    outline-color: var(--sky);
+}
+
+/* Main button: a switch that grows its leaves when you point at it */
+.go {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 60px;
+    padding: 6px 26px 6px 8px;
+    border-radius: 30px;
+    background: var(--dark);
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.18s ease, scale 0.18s ease;
+}
+
+.go:hover {
+    background: #34363b;
+}
+
+.go:active {
+    scale: 0.97;
+}
+
+.go i {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--mint);
+    color: var(--dark);
+}
+
+.go i > svg {
+    width: 24px;
+    height: 24px;
+}
+
+.go .leaf {
+    position: absolute;
+    bottom: calc(100% - 5px);
+    left: 3px;
+    width: 40px;
+    height: 25px;
+    transform: scale(0);
+    transform-origin: 50% 100%;
+    transition: transform 0.22s ease;
+}
+
+.go:hover .leaf,
+.go:focus-visible .leaf {
+    transform: none;
+}
+
+/* First screen: words and popup left, the drawn site right, Mister behind it */
+.hero {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 32px;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.intro {
+    grid-area: 1 / 1;
+    padding: 8px 0 24px;
+}
+
+.intro .line {
+    margin: 8px 0 20px;
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+.small {
+    margin-top: 14px;
+    font-size: 15px;
+}
+
+.small a {
+    display: inline-block;
+    padding: 11px 0;
+    margin: -11px 0;
+}
+
+.hero .mt-demo {
+    --mt-high: clamp(420px, calc(100vh - 276px), 620px);
+    display: contents;
+}
+
+.hero .mt-pop {
+    grid-area: 2 / 1;
+    align-self: start;
+}
+
+.hero .mt-demo .mt-site {
+    position: relative;
+    grid-area: 1 / 2 / span 2;
+    align-self: start;
+    margin-top: 126px;
+}
+
+.mister {
+    display: block;
+    grid-area: 1 / 2;
+    justify-self: end;
+    width: 164px;
+    height: 164px;
+    margin-right: 48px;
+    transition: translate 0.45s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.hero:has(#mt-main:not(:checked)) .mister {
+    translate: 0 104px;
+}
+
+/* The four switches, big */
+.switches h2 {
+    margin-bottom: clamp(32px, 5vw, 56px);
+}
+
+.big-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 24px;
+    padding: 0;
+    list-style: none;
+}
+
+.big {
+    --knob: 208px;
+    --gap: 14px;
+
+    position: relative;
+    display: block;
+    height: calc(var(--knob) + var(--gap) * 2);
+    container-type: inline-size;
+    border: 3px solid #8d949b;
+    border-radius: calc(var(--knob) / 2 + var(--gap));
+    cursor: pointer;
+    transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+}
+
+.big:hover {
+    border-color: #ffffff;
+}
+
+.big input {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: inherit;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.big:has(input:checked) {
+    border-color: var(--mint);
+    background: var(--mint);
+    color: var(--dark);
+}
+
+.big:has(:focus-visible) {
+    outline: 4px solid var(--sky);
+    outline-offset: 4px;
+}
+
+.ball {
+    position: absolute;
+    top: calc(var(--gap) - 3px);
+    left: calc(var(--gap) - 3px);
+    width: var(--knob);
+    height: var(--knob);
+    transition: translate 0.55s cubic-bezier(0.3, 0.9, 0.35, 1);
+}
+
+.ball > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+.ball .leaf {
+    position: absolute;
+    bottom: calc(100% - 9px);
+    left: calc(50% - 38px);
+    width: 76px;
+    height: 48px;
+    border-radius: 0;
+    background: none;
+    transform: scale(0);
+    transform-origin: 50% 100%;
+    transition: transform 0.3s ease 0.35s;
+}
+
+.big input:checked ~ .ball {
+    translate: calc(100cqw - var(--knob) - var(--gap) * 2 + 6px) 0;
+}
+
+.big input:checked ~ .ball .leaf {
+    transform: none;
+}
+
+.big .words {
+    position: absolute;
+    inset: 0 34px 0 calc(var(--knob) + var(--gap) + 22px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    font-size: 17px;
+    line-height: 1.4;
+    transition: translate 0.55s cubic-bezier(0.3, 0.9, 0.35, 1);
+}
+
+.big input:checked ~ .words {
+    translate: calc((var(--knob) - 10px) * -1) 0;
+}
+
+/* Inside the round pictures: what is there before and after */
+.ball .was {
+    transition: opacity 0.4s ease;
+}
+
+.ball .now {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.big input:checked ~ .ball .was {
+    opacity: 0;
+}
+
+.big input:checked ~ .ball .now {
+    opacity: 1;
+}
+
+/* Install */
+.install .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 40px clamp(32px, 6vw, 88px);
+}
+
+.install h2 + p {
+    max-width: 34ch;
+    margin-top: 20px;
+}
+
+.install .steps {
+    grid-area: 1 / 2 / span 2;
+}
+
+.steps {
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+.steps li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 8px 20px;
+    align-items: center;
+    padding-bottom: 34px;
+    counter-increment: step;
+}
+
+.steps li::before {
+    content: counter(step);
+    grid-row: 1 / span 2;
+    align-self: start;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--dark);
+    color: var(--hoodie);
+    font: 800 30px/1 "Grandstander", ui-rounded, sans-serif;
+}
+
+.steps .leaf {
+    position: absolute;
+    top: -21px;
+    left: 11px;
+    width: 42px;
+    height: 27px;
+}
+
+.steps b {
+    font-weight: 700;
+}
+
+.look {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.look > * {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 2px solid var(--dark);
+    border-radius: 10px;
+    background: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.look .address {
+    flex: 0 1 340px;
+    border-radius: 22px;
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+.look .tile {
+    padding: 0 16px 0 0;
+}
+
+.look .tile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px 0 0 8px;
+    background: linear-gradient(160deg, var(--mint), var(--sky));
+}
+
+.look .slide {
+    width: 40px;
+    height: 22px;
+    padding: 3px;
+    border-radius: 11px;
+    background: var(--dark);
+}
+
+.look .slide::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 16px;
+    margin-left: 18px;
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+.look > .to {
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+.fox {
+    align-self: start;
+    padding: clamp(22px, 3vw, 32px);
+    border: 3px solid var(--dark);
+    border-radius: 32px;
+}
+
+.fox p {
+    margin-top: 10px;
+}
+
+.fox code {
+    font: 600 0.94em/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    overflow-wrap: anywhere;
+}
+
+.quiet {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    margin-top: 18px;
+    padding: 0 22px;
+    border: 3px solid var(--dark);
+    border-radius: 24px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.18s ease, color 0.18s ease, scale 0.18s ease;
+}
+
+.quiet:hover {
+    background: var(--dark);
+    color: #ffffff;
+}
+
+.quiet:active {
+    scale: 0.97;
+}
+
+/* Good to know */
+.facts .inner {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px clamp(28px, 4vw, 56px);
+}
+
+.facts ul {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 0;
+    list-style: none;
+}
+
+.apart {
+    grid-column: 1 / -1;
+    font: 800 clamp(26px, 3.4vw, 44px)/1.15 "Grandstander", ui-rounded, sans-serif;
+    letter-spacing: -0.02em;
+}
+
+/* End */
+.end .inner {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 32px clamp(28px, 5vw, 72px);
+    align-items: center;
+}
+
+.end img {
+    display: block;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: linear-gradient(160deg, var(--mint), var(--sky));
+}
+
+.end ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
+    margin-top: 16px;
+    padding: 0;
+    list-style: none;
+}
+
+.end li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+/* 404 */
+.lost {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 20px;
+    min-height: 100vh;
+    padding: 32px var(--side);
+    background: var(--mint);
+    text-align: center;
+}
+
+.lost img {
+    display: block;
+    width: 200px;
+    height: 200px;
+}
+
+@media (max-width: 1039px) {
+    .big-list {
+        grid-template-columns: minmax(0, 620px);
+    }
+
+    .facts .inner {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .install .inner {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .install .steps {
+        grid-area: auto;
+    }
+
+    .hero .mt-demo {
+        --mt-high: 430px;
+    }
+}
+
+@media (max-width: 719px) {
+    /* A plain column, so the drawn site can stay in view above the switches */
+    .hero {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .intro {
+        padding-bottom: 4px;
+    }
+
+    .hero .mt-demo {
+        --mt-high: 250px;
+    }
+
+    .hero .mt-demo .mt-site {
+        position: sticky;
+        order: 0;
+        align-self: stretch;
+        margin: 0 0 12px;
+    }
+
+    .hero .mt-pop {
+        order: 1;
+        align-self: stretch;
+    }
+
+    .mister {
+        width: 104px;
+        height: 104px;
+        align-self: flex-end;
+        margin: -26px 20px -26px 0;
+    }
+
+    .hero:has(#mt-main:not(:checked)) .mister {
+        translate: 0 74px;
+    }
+
+    .big {
+        --knob: 136px;
+        --gap: 10px;
+    }
+
+    .ball .leaf {
+        left: calc(50% - 27px);
+        width: 54px;
+        height: 34px;
+    }
+
+    .big .words {
+        inset: 0 22px 0 calc(var(--knob) + var(--gap) + 12px);
+        gap: 5px;
+        font-size: 15px;
+        line-height: 1.32;
+    }
+
+    .name {
+        font-size: 21px;
+    }
+
+    .steps li {
+        grid-template-columns: 48px minmax(0, 1fr);
+        gap: 10px 14px;
+    }
+
+    .steps li::before {
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
+    }
+
+    .steps .leaf {
+        top: -17px;
+        left: 7px;
+        width: 34px;
+        height: 22px;
+    }
+
+    .end .inner {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .end img {
+        width: 128px;
+        height: 128px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}

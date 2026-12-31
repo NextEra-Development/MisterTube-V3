@@ -1,0 +1,11 @@
+{
+  "name": "mistertube-site",
+  "compatibility_date": "2026-12-31",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "mistertube.edittube.tech", "custom_domain": true }]
+}

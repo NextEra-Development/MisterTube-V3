@@ -1,0 +1,769 @@
+/* The MisterTube demo: a drawn video site beside the popup (popup.css).
+   Used unchanged on mistertube.edittube.tech and nextera.edittube.tech.
+   The four switches, the main switch and the pages work with this file alone.
+   demo.js adds the gear, the player buttons and the spoken lines. */
+.mt-demo {
+    --mt-page: #ffffff;
+    --mt-ink: #16181b;
+    --mt-bone: #d5d9dd;
+    --mt-edge: #16181b;
+    --mt-high: 460px;
+
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.mt-demo .mt-art {
+    position: absolute;
+}
+
+.mt-demo .mt-pop {
+    border-radius: 18px;
+}
+
+.mt-demo .mt-site,
+.mt-demo .mt-site * {
+    box-sizing: border-box;
+}
+
+.mt-demo .mt-site {
+    container-type: inline-size;
+    overflow: hidden;
+    border: 2px solid var(--mt-edge);
+    border-radius: 18px;
+    background: var(--mt-page);
+    color: var(--mt-ink);
+    font: 400 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    text-align: left;
+}
+
+.mt-demo .mt-site p {
+    margin: 0;
+    max-width: none;
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.mt-demo .mt-site svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Bar: which page to look at */
+.mt-demo .mt-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 12px;
+    padding: 4px 14px 4px 6px;
+    border-bottom: 2px solid var(--mt-edge);
+}
+
+.mt-demo .mt-tabs {
+    display: flex;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.mt-demo .mt-tabs legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.mt-demo .mt-tabs label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 3px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mt-demo .mt-tabs input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.mt-demo .mt-tabs span {
+    padding: 4px 12px;
+    border-radius: 999px;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.mt-demo .mt-tabs label:hover span {
+    background: color-mix(in srgb, var(--mt-ink) 12%, transparent);
+}
+
+.mt-demo .mt-tabs input:checked + span {
+    background: var(--mt-ink);
+    color: var(--mt-page);
+}
+
+.mt-demo .mt-tabs input:focus-visible + span {
+    outline: 3px solid var(--mt-ink);
+    outline-offset: 2px;
+}
+
+.mt-demo .mt-site .mt-label {
+    padding: 8px 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* The drawn page */
+.mt-demo .mt-view {
+    position: relative;
+    height: var(--mt-high);
+    overflow: hidden;
+    padding: 0 14px;
+    transition: background-color 0.3s ease;
+}
+
+.mt-demo .mt-view i {
+    display: block;
+    width: 82%;
+    height: 9px;
+    margin-top: 8px;
+    border-radius: 5px;
+    background: var(--mt-bone);
+}
+
+.mt-demo .mt-view i + i {
+    width: 52%;
+}
+
+.mt-demo .mt-view p {
+    padding-bottom: 8px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.mt-demo .mt-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 48px;
+    transition: opacity 0.3s ease;
+}
+
+.mt-demo .mt-menu {
+    width: 20px;
+    height: 14px;
+    border-block: 2px solid var(--mt-ink);
+    background: linear-gradient(var(--mt-ink), var(--mt-ink)) center / 100% 2px no-repeat;
+    transition: opacity 0.3s ease;
+}
+
+.mt-demo .mt-search {
+    width: 46%;
+    height: 26px;
+    border: 2px solid var(--mt-bone);
+    border-radius: 13px;
+}
+
+.mt-demo .mt-round {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--mt-bone);
+}
+
+.mt-demo .mt-home,
+.mt-demo .mt-watch,
+.mt-demo .mt-short {
+    display: none;
+}
+
+/* Home page */
+.mt-demo .mt-home {
+    grid-template-columns: 34px minmax(0, 1fr);
+    transition: grid-template-columns 0.35s ease;
+}
+
+.mt-demo .mt-side {
+    overflow: hidden;
+    transition: opacity 0.3s ease;
+}
+
+.mt-demo .mt-side i,
+.mt-demo .mt-side i + i {
+    width: 20px;
+    height: 20px;
+    margin: 4px 0 24px;
+}
+
+.mt-demo .mt-side i:nth-child(2) {
+    width: 12px;
+    margin-left: 4px;
+}
+
+.mt-demo .mt-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-flow: dense;
+    align-content: start;
+    column-gap: 12px;
+}
+
+.mt-demo .mt-video {
+    margin-bottom: 16px;
+}
+
+.mt-demo .mt-thumb {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.mt-demo .mt-time {
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: #111418;
+    color: #ffffff;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.mt-demo .mt-time,
+.mt-demo .mt-loud {
+    transition: opacity 0.35s ease;
+}
+
+/* Parts that close to nothing */
+.mt-demo .mt-shelf,
+.mt-demo .mt-comments {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 0.4s ease, opacity 0.3s ease;
+}
+
+.mt-demo .mt-shelf > div,
+.mt-demo .mt-comments > div {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.mt-demo .mt-grid .mt-shelf {
+    grid-column: 1 / -1;
+}
+
+.mt-demo .mt-row {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    padding-bottom: 18px;
+}
+
+.mt-demo .mt-row svg {
+    border-radius: 8px;
+}
+
+/* Video page */
+.mt-demo .mt-watch {
+    grid-template-columns: minmax(0, 1fr) 30cqw;
+    gap: 14px;
+    transition: grid-template-columns 0.4s ease, gap 0.4s ease;
+}
+
+.mt-demo .mt-column {
+    width: 100%;
+    max-width: calc(var(--mt-high) * 0.75 * 16 / 9);
+    margin: 0 auto;
+}
+
+.mt-demo .mt-player {
+    position: relative;
+    border-radius: 10px;
+    color: #ffffff;
+}
+
+.mt-demo .mt-film {
+    border-radius: 10px;
+}
+
+.mt-demo .mt-line {
+    position: absolute;
+    right: 10px;
+    bottom: 48px;
+    left: 10px;
+    height: 4px;
+    border-radius: 4px;
+    background: rgba(17, 20, 24, 0.55);
+    transition: height 0.3s ease;
+}
+
+.mt-demo .mt-line i {
+    width: 0;
+    height: 100%;
+    margin: 0;
+    background: #60f5ac;
+}
+
+.mt-demo .mt-controls {
+    position: absolute;
+    right: 6px;
+    bottom: 2px;
+    left: 6px;
+    display: flex;
+    align-items: center;
+}
+
+.mt-demo .mt-controls::before {
+    content: "";
+    position: absolute;
+    inset: 5px 0;
+    border-radius: 17px;
+    background: rgba(17, 20, 24, 0.82);
+}
+
+.mt-demo .mt-controls > * {
+    position: relative;
+}
+
+.mt-demo .mt-player button {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 22px;
+    background: none;
+    color: #ffffff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color 0.18s ease, scale 0.18s ease;
+}
+
+.mt-demo .mt-player button svg {
+    width: 24px;
+    height: 24px;
+}
+
+.mt-demo .mt-player button:hover {
+    color: #60f5ac;
+}
+
+.mt-demo .mt-player button:active {
+    scale: 0.94;
+}
+
+.mt-demo .mt-player button:disabled {
+    color: #ffffff;
+    cursor: default;
+    scale: none;
+}
+
+.mt-demo .mt-player button:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: -4px;
+}
+
+.mt-demo .mt-player .mt-focus[aria-pressed="true"] {
+    color: #60f5ac;
+}
+
+.mt-demo .mt-stop,
+.mt-demo.is-playing .mt-go {
+    display: none;
+}
+
+.mt-demo.is-playing .mt-stop {
+    display: inline;
+}
+
+.mt-demo .mt-clock {
+    margin-right: auto;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.mt-demo .mt-player .mt-extra {
+    display: none;
+}
+
+.mt-demo .mt-speeds {
+    position: absolute;
+    right: 50px;
+    bottom: 52px;
+    width: 96px;
+    padding: 4px 0;
+    border-radius: 8px;
+    background: rgba(17, 20, 24, 0.94);
+}
+
+.mt-demo .mt-speeds[hidden] {
+    display: none;
+}
+
+.mt-demo .mt-player .mt-speeds button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 14px;
+    border-radius: 0;
+}
+
+.mt-demo .mt-speeds button[aria-pressed="true"] {
+    color: #60f5ac;
+}
+
+.mt-demo .mt-speeds button[aria-pressed="true"]::after {
+    content: "";
+    width: 11px;
+    height: 6px;
+    border: solid currentColor;
+    border-width: 0 0 2px 2px;
+    rotate: -45deg;
+    translate: 0 -2px;
+}
+
+.mt-demo .mt-about {
+    padding: 6px 0 20px;
+    transition: opacity 0.3s ease;
+}
+
+.mt-demo .mt-about i:first-child {
+    height: 14px;
+}
+
+.mt-demo .mt-comments > div > div {
+    position: relative;
+    padding: 1px 0 14px 40px;
+}
+
+.mt-demo .mt-comments > div > div::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--mt-bone);
+}
+
+.mt-demo .mt-rail {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.mt-demo .mt-rail > div {
+    width: 30cqw;
+}
+
+.mt-demo .mt-rail .mt-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding-bottom: 14px;
+}
+
+.mt-demo .mt-queue {
+    display: none;
+    margin-bottom: 14px;
+    padding: 8px;
+    border: 2px solid var(--mt-bone);
+    border-radius: 10px;
+}
+
+.mt-demo .mt-queue > div {
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.mt-demo .mt-queue svg {
+    border-radius: 5px;
+}
+
+/* A Short */
+.mt-demo .mt-short {
+    grid-template-columns: auto 34px;
+    justify-content: center;
+    align-items: end;
+    gap: 14px;
+}
+
+.mt-demo .mt-site .mt-short svg {
+    width: auto;
+    height: calc(var(--mt-high) - 66px);
+    border-radius: 12px;
+}
+
+.mt-demo .mt-short i,
+.mt-demo .mt-short i + i {
+    width: 34px;
+    height: 34px;
+    margin: 0 0 14px;
+    border-radius: 50%;
+}
+
+/* The short notes the extension shows on the page */
+.mt-demo .mt-view .mt-toast {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    padding: 8px 14px;
+    border-left: 3px solid #60f5ac;
+    border-radius: 4px;
+    background: #212121;
+    color: #ffffff;
+    white-space: nowrap;
+    opacity: 0;
+    translate: -50% 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.mt-demo .mt-view .mt-toast.is-shown {
+    opacity: 1;
+}
+
+.mt-demo .mt-site .mt-say {
+    min-height: 48px;
+    padding: 12px 16px;
+    border-top: 2px solid var(--mt-edge);
+    font-weight: 600;
+}
+
+.mt-demo .mt-site noscript .mt-say {
+    border-top: 0;
+    padding-top: 0;
+    font-weight: 400;
+}
+
+/* Which page is open. With Shortz Block on, a Shorts address leads to the home page. */
+.mt-demo:has(#mt-on-home:checked) .mt-home,
+.mt-demo:has(#mt-main:checked):has(#mt-shorts:checked):has(#mt-on-short:checked) .mt-home,
+.mt-demo:has(:is(#mt-on-video, #mt-on-list):checked) .mt-watch {
+    display: grid;
+}
+
+.mt-demo:has(#mt-on-short:checked):not(:has(#mt-main:checked):has(#mt-shorts:checked)) .mt-short {
+    display: grid;
+}
+
+.mt-demo:has(#mt-on-list:checked) .mt-queue {
+    display: block;
+}
+
+/* What each switch does, only while the main switch is on */
+.mt-demo:has(#mt-main:checked):has(#mt-shorts:checked) .mt-shelf,
+.mt-demo:has(#mt-main:checked):has(#mt-vidplayz:checked) .mt-shelf,
+.mt-demo:has(#mt-main:checked):has(#mt-comments:checked) .mt-comments {
+    grid-template-rows: 0fr;
+}
+
+.mt-demo:has(#mt-main:checked):has(#mt-shorts:checked) .mt-time,
+.mt-demo:has(#mt-main:checked):has(#mt-frames:checked) .mt-loud,
+.mt-demo:has(#mt-main:checked):has(:is(#mt-shorts, #mt-vidplayz):checked) .mt-side,
+.mt-demo:has(#mt-main:checked):has(#mt-vidplayz:checked) .mt-menu {
+    opacity: 0;
+}
+
+.mt-demo:has(#mt-main:checked):has(:is(#mt-shorts, #mt-vidplayz):checked) .mt-home {
+    grid-template-columns: 0 minmax(0, 1fr);
+}
+
+.mt-demo:has(#mt-main:checked):has(#mt-vidplayz:checked) .mt-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* VidPlayz: no suggestions and a wide player, except on a playlist page. Focus mode closes them there too. */
+.mt-demo:has(#mt-main:checked):has(#mt-vidplayz:checked):is(:has(#mt-on-video:checked), .is-focus) .mt-watch {
+    grid-template-columns: minmax(0, 1fr) 0px;
+    gap: 0;
+}
+
+.mt-demo:has(#mt-main:checked):has(#mt-vidplayz:checked) .mt-line {
+    height: 8px;
+}
+
+.mt-demo:has(#mt-main:checked):has(#mt-vidplayz:checked) .mt-player .mt-extra {
+    display: grid;
+}
+
+.mt-demo.is-focus:has(.mt-watch) .mt-view {
+    background: #0f0f0f;
+}
+
+.mt-demo.is-focus :is(.mt-top, .mt-about, .mt-comments) {
+    opacity: 0.12;
+}
+
+.mt-demo:not(:has(#mt-main:checked)) .mt-card {
+    pointer-events: none;
+}
+
+/* The drawn video moves only after Play */
+@media (prefers-reduced-motion: no-preference) {
+    .mt-demo .mt-film * {
+        animation-play-state: paused;
+    }
+
+    .mt-demo.is-playing .mt-film * {
+        animation-play-state: running;
+    }
+
+    .mt-demo .mt-far {
+        animation: mt-pass 24s linear infinite;
+    }
+
+    .mt-demo .mt-near {
+        animation: mt-pass 9s linear infinite;
+    }
+
+    .mt-demo .mt-road {
+        animation: mt-road 0.7s linear infinite;
+    }
+
+    .mt-demo .mt-wheel {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: mt-turn 1.6s linear infinite;
+    }
+
+    .mt-demo .mt-rider {
+        animation: mt-bump 0.8s ease-in-out infinite alternate;
+    }
+}
+
+@keyframes mt-pass { to { transform: translateX(-160px); } }
+@keyframes mt-road { to { transform: translateX(-22px); } }
+@keyframes mt-turn { to { transform: rotate(360deg); } }
+@keyframes mt-bump { to { transform: translateY(0.8px); } }
+
+/* Little room inside the drawn site */
+@container (max-width: 520px) {
+    .mt-demo .mt-grid {
+        column-gap: 8px;
+    }
+
+    .mt-demo .mt-row {
+        gap: 6px;
+    }
+
+    .mt-demo .mt-view {
+        padding: 0 10px;
+    }
+
+    .mt-demo .mt-bar {
+        flex-wrap: nowrap;
+        padding: 3px 10px 3px 3px;
+    }
+
+    .mt-demo .mt-tabs label {
+        padding: 0 1px;
+        font-size: 14px;
+    }
+
+    .mt-demo .mt-tabs span {
+        padding: 4px 8px;
+    }
+
+    .mt-demo .mt-site .mt-label {
+        width: min-content;
+        min-width: 72px;
+        padding: 0;
+        font-size: 12px;
+        line-height: 1.25;
+        text-align: right;
+    }
+
+    .mt-demo .mt-site .mt-say {
+        min-height: 66px;
+    }
+
+    .mt-demo .mt-view .mt-toast {
+        top: 8px;
+        bottom: auto;
+    }
+
+    .mt-demo .mt-time {
+        right: 3px;
+        bottom: 3px;
+        padding: 0 3px;
+        font-size: 9px;
+    }
+
+    .mt-demo .mt-player .mt-speeds {
+        right: 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        width: 210px;
+    }
+
+    .mt-demo .mt-player .mt-speeds[hidden] {
+        display: none;
+    }
+
+    .mt-demo .mt-player .mt-speeds button {
+        justify-content: center;
+        gap: 5px;
+        padding: 0;
+    }
+
+    .mt-demo:has(#mt-on-list:checked):not(.is-focus) .mt-clock {
+        visibility: hidden;
+        width: 0;
+    }
+}
+
+@media (max-width: 719px) {
+    .mt-demo {
+        --mt-high: 250px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    /* The page stands above the switches and stays in view while you use them */
+    .mt-demo .mt-site {
+        order: -1;
+    }
+
+    .mt-demo .mt-pop {
+        width: 100%;
+    }
+}
+
+@media (max-width: 719px) and (min-height: 700px) {
+    .mt-demo .mt-site {
+        position: sticky;
+        top: var(--mt-stick, 8px);
+        z-index: 2;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mt-demo * {
+        transition: none !important;
+    }
+}

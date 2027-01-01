@@ -492,6 +492,9 @@
         state.speedVideo = null;
         state.onRateChange = null;
 
+        // YouTube may have stored the bigger picture size meanwhile, and measures again only on a resize.
+        window.dispatchEvent(new Event('resize'));
+
         console.log('MisterTube: Video player improvements cleaned up');
     }
 

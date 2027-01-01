@@ -35,7 +35,7 @@
     function initialize() {
         if (state.initialized) return cleanup;
 
-        console.log('YouTube Enhancer: Initializing video player improvements');
+        console.log('MisterTube: Initializing video player improvements');
         state.playerWaitCancelled = false;
 
         // Gate recommendations to playlist-only (vidplayer.css owns #secondary)
@@ -66,8 +66,8 @@
             })
             .catch(err => {
                 // Intentional cancellation on cleanup is not an error.
-                if (err && err.message === 'YouTube Enhancer: player wait cancelled') return;
-                console.error('YouTube Enhancer: Error initializing player', err);
+                if (err && err.message === 'MisterTube: player wait cancelled') return;
+                console.error('MisterTube: Error initializing player', err);
             });
 
         state.initialized = true;
@@ -110,17 +110,6 @@
             ytd-rich-grid-renderer #rich-shelf-header {
                 display: none !important;
             }
-
-            /* Perfect video fit in container */
-            .html5-main-video.video-stream {
-                width: 100% !important;
-                height: 100% !important;
-                object-fit: contain !important;
-                max-height: 75vh !important;
-                position: relative !important;
-                left: 0 !important;
-                top: 0 !important;
-            }
         `;
 
         document.head.appendChild(style);
@@ -147,6 +136,11 @@
                 padding: 12px !important;
                 box-sizing: border-box !important;
                 max-width: 100% !important;
+            }
+
+            /* A notice between the videos takes the whole row */
+            ytd-rich-grid-renderer ytd-rich-section-renderer {
+                grid-column: 1 / -1 !important;
             }
 
             /* Video item sizing adjustments */
@@ -185,11 +179,12 @@
         return new Promise((resolve, reject) => {
             const checkForPlayer = () => {
                 if (state.playerWaitCancelled) {
-                    reject(new Error('YouTube Enhancer: player wait cancelled'));
+                    reject(new Error('MisterTube: player wait cancelled'));
                     return;
                 }
                 const player = document.querySelector('#movie_player');
-                if (player) {
+                // The control bar can come later than the player, and the buttons go into it.
+                if (player && player.querySelector('.ytp-right-controls')) {
                     resolve(player);
                 } else {
                     setTimeout(checkForPlayer, 200);
@@ -210,7 +205,7 @@
         addSpeedControl();
 
         // User-friendly notification
-        showNotification('YouTube Enhancer activated');
+        showNotification('MisterTube is on');
     }
 
     // Add focus mode toggle button
@@ -221,7 +216,8 @@
         // Create focus mode button
         const focusModeButton = document.createElement('button');
         focusModeButton.className = 'ytp-button youtube-enhancer-focus-button';
-        focusModeButton.title = 'Focus Mode (Hide Recommendations)';
+        focusModeButton.title = 'Focus mode';
+        focusModeButton.setAttribute('aria-pressed', 'false');
 
         // Create SVG icon for the button
         const svgNS = "http://www.w3.org/2000/svg";
@@ -230,8 +226,9 @@
         svg.setAttribute("viewBox", "0 0 36 36");
 
         const path = document.createElementNS(svgNS, "path");
-        path.setAttribute("d", "M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-5v2h5v3h2v-5h-2v0zm-5-5h5V7h-2v3h-3v2z");
+        path.setAttribute("d", "M18 10C12.5 10 8 13.4 6 18c2 4.6 6.5 8 12 8s10-3.4 12-8c-2-4.6-6.5-8-12-8zm0 13a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6z");
         path.setAttribute("fill", "white");
+        path.setAttribute("fill-rule", "evenodd");
 
         svg.appendChild(path);
         focusModeButton.appendChild(svg);
@@ -242,18 +239,7 @@
         focusModeButton.addEventListener('click', () => {
             state.focusModeEnabled = !state.focusModeEnabled;
 
-            // Add style for focus mode if not exists
-            if (!document.getElementById('youtube-enhancer-focus-mode-style')) {
-                const style = document.createElement('style');
-                style.id = 'youtube-enhancer-focus-mode-style';
-                style.textContent = `
-                    body.youtube-enhancer-focus-mode ytd-watch-next-secondary-results-renderer {
-                        display: none !important;
-                    }
-                `;
-                document.head.appendChild(style);
-            }
-
+            focusModeButton.setAttribute('aria-pressed', String(state.focusModeEnabled));
             if (state.focusModeEnabled) {
                 document.body.classList.add('youtube-enhancer-focus-mode');
                 focusModeButton.classList.add('active');
@@ -288,7 +274,7 @@
         const speedMenu = document.createElement('div');
         speedMenu.className = 'youtube-enhancer-speed-menu';
         speedMenu.style.display = 'none';
-        speedMenu.style.position = 'absolute';
+        speedMenu.style.position = 'fixed';
         speedMenu.style.backgroundColor = 'rgba(28, 28, 28, 0.9)';
         speedMenu.style.borderRadius = '4px';
         speedMenu.style.padding = '8px 0';
@@ -301,7 +287,8 @@
 
         // Add speed options with enhanced styling
         config.speedOptions.forEach(speed => {
-            const option = document.createElement('div');
+            const option = document.createElement('button');
+            option.type = 'button';
             option.className = 'youtube-enhancer-speed-option';
             option.textContent = `${speed}x`;
 
@@ -362,7 +349,7 @@
                 }
 
                 speedMenu.style.top = `${top}px`;
-                speedMenu.style.right = `${window.innerWidth - rect.right}px`;
+                speedMenu.style.right = `${document.documentElement.clientWidth - rect.right}px`;
             }
         });
 
@@ -382,9 +369,7 @@
 
             // Update active state
             speedMenu.querySelectorAll('.youtube-enhancer-speed-option').forEach(opt => {
-                if (parseFloat(opt.textContent) === savedSpeed) {
-                    opt.classList.add('active');
-                }
+                opt.classList.toggle('active', parseFloat(opt.textContent) === savedSpeed);
             });
 
             // Update speed display on change
@@ -460,8 +445,7 @@
         // Remove styles
         const styles = [
             'youtube-enhancer-clean-view',
-            'youtube-enhancer-grid-layout',
-            'youtube-enhancer-focus-mode-style'
+            'youtube-enhancer-grid-layout'
         ];
 
         styles.forEach(id => {
@@ -508,10 +492,13 @@
         state.speedVideo = null;
         state.onRateChange = null;
 
-        console.log('YouTube Enhancer: Video player improvements cleaned up');
+        // YouTube may have stored the bigger picture size meanwhile, and measures again only on a resize.
+        window.dispatchEvent(new Event('resize'));
+
+        console.log('MisterTube: Video player improvements cleaned up');
     }
 
-    // Register with YouTube Enhancer
+    // Register with MisterTube
     window.youtubeEnhancer = window.youtubeEnhancer || {};
     window.youtubeEnhancer.vid = {
         init: initialize

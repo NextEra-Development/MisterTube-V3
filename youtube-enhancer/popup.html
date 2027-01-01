@@ -3,69 +3,62 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YouTube Enhancer</title>
+    <title>MisterTube</title>
     <link rel="stylesheet" href="popup_styles.css">
+    <style>body { margin: 0; background: #181818; }</style>
 </head>
 <body>
-<div class="container">
-    <div class="header">
-        <img src="icons/icon128.png" alt="YouTube Enhancer" class="header-icon">
-        <div class="header-text">
-            <h1 class="header-title">YouTube Enhancer</h1>
-            <p class="header-version">v1.0.2</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <!-- The two leaves on the head in the icon. They grow on a switch that is on. -->
+    <symbol id="mt-sprout" viewBox="0 0 24 15">
+        <path fill="none" stroke="#1c1d20" stroke-width="1.6" stroke-linecap="round" d="M12 15q.6-4-.4-6.5"/>
+        <path fill="#43e547" stroke="#1c1d20" stroke-width="1.2" stroke-linejoin="round" d="M11.5 9.2Q6.5 12.2 1 8.8q5-4 10.5.4zM12 9q-1-6.5 5.8-8.4Q20 6.5 12 9z"/>
+    </symbol>
+</svg>
+<div class="mt-pop">
+    <div class="mt-head">
+        <img class="mt-icon" src="icons/icon128.png" alt="" width="52" height="52">
+        <div>
+            <h1 class="mt-name">MisterTube</h1>
+            <p class="mt-version" id="version"></p>
         </div>
-        <svg id="openSettings" class="settings-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6, 12,15.6z"/>
-        </svg>
+        <button type="button" class="mt-gear" id="openSettings" aria-expanded="false" aria-controls="settings" aria-label="Settings" title="Settings">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6, 12,15.6z"/></svg>
+        </button>
     </div>
 
-    <!-- Settings Panel (hidden by default) -->
-    <div id="settings" class="feature-cards">
-        <div class="feature-card subsComment">
-            <p class="feature-title">Disable Comments</p>
-            <label class="switch">
-                <input type="checkbox" class="feature-toggle" data-feature="subsComment">
-                <span class="slider"></span>
-            </label>
-        </div>
-        <div class="feature-card sblock">
-            <p class="feature-title">Shortz Block</p>
-            <label class="switch">
-                <input type="checkbox" class="feature-toggle" data-feature="sblock">
-                <span class="slider"></span>
-            </label>
-        </div>
-        <div class="feature-card vid">
-            <p class="feature-title">VidPlayz</p>
-            <label class="switch">
-                <input type="checkbox" class="feature-toggle" data-feature="vid" >
-                <span class="slider"></span>
-            </label>
-        </div>
-        <div class="feature-card thumbnails">
-            <p class="feature-title">Show video frames</p>
-            <label class="switch">
-                <input type="checkbox" class="feature-toggle" data-feature="thumbnails">
-                <span class="slider"></span>
-            </label>
-        </div>
-    </div>
-    <!-- Main Content -->
-    <div class="main-content">
-        <div class="toggle-container" role="group" aria-labelledby="toggle-label">
-            <span id="toggle-label" class="toggle-label">Extension Status</span>
-            <label class="switch" aria-label="Toggle extension">
-                <input type="checkbox" id="toggleSwitch" aria-describedby="statusText">
-                <span class="slider"></span>
-            </label>
-        </div>
-        <div id="statusText" role="status" aria-live="polite">Loading status...</div>
+    <!-- The cards (closed until the gear is pressed) -->
+    <div id="settings" class="mt-cards" hidden>
+        <label class="mt-card">
+            <span class="mt-title">Disable Comments</span>
+            <input type="checkbox" role="switch" class="feature-toggle" data-feature="subsComment">
+            <span class="mt-switch" aria-hidden="true"><span class="mt-knob"><svg><use href="#mt-sprout"/></svg></span></span>
+        </label>
+        <label class="mt-card">
+            <span class="mt-title">Shortz Block</span>
+            <input type="checkbox" role="switch" class="feature-toggle" data-feature="sblock">
+            <span class="mt-switch" aria-hidden="true"><span class="mt-knob"><svg><use href="#mt-sprout"/></svg></span></span>
+        </label>
+        <label class="mt-card">
+            <span class="mt-title">VidPlayz</span>
+            <input type="checkbox" role="switch" class="feature-toggle" data-feature="vid">
+            <span class="mt-switch" aria-hidden="true"><span class="mt-knob"><svg><use href="#mt-sprout"/></svg></span></span>
+        </label>
+        <label class="mt-card">
+            <span class="mt-title">Show video frames</span>
+            <input type="checkbox" role="switch" class="feature-toggle" data-feature="thumbnails">
+            <span class="mt-switch" aria-hidden="true"><span class="mt-knob"><svg><use href="#mt-sprout"/></svg></span></span>
+        </label>
     </div>
 
-    <footer>
-        &copy; <span id="currentYear"></span>
-        <a href="https://github.com/NextEra-Development/MisterTube-V3" target="_blank" rel="noopener noreferrer">Mister Bashyal</a>
-    </footer>
+    <label class="mt-main">
+        <span class="mt-title">Extension Status</span>
+        <input type="checkbox" role="switch" id="toggleSwitch" aria-describedby="statusText">
+        <span class="mt-switch" aria-hidden="true"><span class="mt-knob"><svg><use href="#mt-sprout"/></svg></span></span>
+    </label>
+    <p id="statusText" class="mt-status" role="status">Loading status...</p>
+
+    <p class="mt-foot">&copy; <span id="currentYear"></span> <a href="https://github.com/NextEra-Development/MisterTube-V3" target="_blank" rel="noopener noreferrer">Mister Bashyal</a></p>
 </div>
 
 <script src="popup.js"></script>

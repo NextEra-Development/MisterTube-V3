@@ -71,7 +71,7 @@
     // Initialize the feature. Called by content.js via window.youtubeEnhancer.subsComment.init().
     function init() {
         if (typeof window === 'undefined' || typeof document === 'undefined') {
-            console.error('YouTube Enhancer: Invalid browser environment');
+            console.error('MisterTube: Invalid browser environment');
             return cleanup;
         }
 
@@ -112,7 +112,7 @@
             try {
                 disableComments();
             } catch (error) {
-                console.error('YouTube Enhancer: Error processing mutations:', error);
+                console.error('MisterTube: Error processing mutations:', error);
             }
         });
 
@@ -146,7 +146,7 @@
         hiddenNodes = new Set();
     }
 
-    // Register with YouTube Enhancer (invoked by content.js; no self-init)
+    // Register with MisterTube (invoked by content.js; no self-init)
     window.youtubeEnhancer = window.youtubeEnhancer || {};
     window.youtubeEnhancer.subsComment = {
         init: init

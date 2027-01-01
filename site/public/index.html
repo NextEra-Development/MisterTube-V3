@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MisterTube: switch off parts of YouTube</title>
+    <meta name="description" content="A free, open source browser extension with four switches for YouTube: Shorts, comments, suggestions and designed thumbnails. Try the demo.">
+    <link rel="canonical" href="https://mistertube.edittube.tech/">
+    <meta name="theme-color" content="#60f5ac">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mistertube.edittube.tech/">
+    <meta property="og:site_name" content="MisterTube">
+    <meta property="og:title" content="MisterTube: switch off parts of YouTube">
+    <meta property="og:description" content="A free, open source browser extension with four switches for YouTube.">
+    <meta property="og:image" content="https://mistertube.edittube.tech/assets/social.v1.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="MisterTube, a drawn head with glasses and two leaves, beside a big switch that is on.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/assets/favicon.v1.png" type="image/png" sizes="64x64">
+    <link rel="apple-touch-icon" href="/assets/touch.v1.png">
+    <link rel="preload" href="/assets/grandstander.v1.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/style.v1.css">
+    <link rel="stylesheet" href="/assets/popup.v1.css">
+    <link rel="stylesheet" href="/assets/demo.v1.css">
+    <script src="/assets/demo.v1.js" defer></script>
+    <script src="/assets/site.v1.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#install">Go to the install steps</a>
+    <main>
+        <section class="block first" aria-label="MisterTube">
+            <div class="hero">
+                <div class="intro">
+                    <h1>MisterTube</h1>
+                    <p class="line">Switch off the parts of YouTube you did not come for.</p>
+                    <a class="go" href="https://github.com/NextEra-Development/MisterTube-V3"><i><svg class="leaf" viewBox="0 0 24 15" aria-hidden="true" focusable="false"><use href="#mt-sprout"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></i>Get it on GitHub</a>
+                    <p class="small">For Chrome, Edge, Brave, Opera and Vivaldi. <a href="#firefox">Firefox has its own edition.</a></p>
+                </div>
+                <img class="mister" src="/assets/mister.v1.svg" alt="" width="168" height="168">
+                <!-- The MisterTube demo. The same markup, demo.css, demo.js and popup.css are used on mistertube.edittube.tech and nextera.edittube.tech. -->
+                <div class="mt-demo" role="group" aria-label="MisterTube demo: the popup and a drawn video site">
+                    <svg class="mt-art" width="0" height="0" aria-hidden="true" focusable="false">
+                    <symbol id="mt-sprout" viewBox="0 0 24 15"><path fill="none" stroke="#1c1d20" stroke-width="1.6" stroke-linecap="round" d="M12 15q.6-4-.4-6.5"/><path fill="#43e547" stroke="#1c1d20" stroke-width="1.2" stroke-linejoin="round" d="M11.5 9.2Q6.5 12.2 1 8.8q5-4 10.5.4zM12 9q-1-6.5 5.8-8.4Q20 6.5 12 9z"/></symbol>
+                    <symbol id="mt-face" viewBox="0 0 60 60"><path fill="#4a2f27" d="M8 30Q6 6 30 5t22 25l-3 12H11z"/><path fill="#e9b48f" stroke="#1c1d20" stroke-width="1.5" d="M12 28q18-3 24-12 6 9 12 12 1 26-18 28Q12 54 12 28z"/><circle cx="22" cy="31" r="7" fill="#fff" stroke="#1c1d20" stroke-width="1.5"/><circle cx="39" cy="31" r="7" fill="#fff" stroke="#1c1d20" stroke-width="1.5"/><circle cx="22" cy="31" r="2.4" fill="#1c1d20"/><circle cx="39" cy="31" r="2.4" fill="#1c1d20"/><ellipse cx="30.5" cy="46.5" rx="5.5" ry="7" fill="#7d1f28" stroke="#1c1d20" stroke-width="1.5"/></symbol>
+                    <symbol id="mt-hike" viewBox="0 0 160 90"><path fill="#cfe2ea" d="M0 0h160v90H0z"/><circle cx="122" cy="22" r="9" fill="#fbf3d6"/><path fill="#93a9b3" d="m0 62 40-34 28 26 26-22 66 42v16H0z"/><path fill="#fff" d="m40 28 11 10-7 1-5 4-9-6z"/><path fill="#62806c" d="M0 72q40-16 80-4t80-6v28H0z"/><path fill="none" stroke="#e3d6b4" stroke-width="3" d="M60 90q14-10 6-18"/><path fill="#c65b3f" d="M108 64h9v13h-9z"/><circle cx="112.5" cy="60" r="4" fill="#8a5a44"/><path stroke="#5b4334" stroke-width="1.5" d="M120 60v18"/></symbol>
+                    <symbol id="mt-noodles" viewBox="0 0 160 90"><path fill="#d9c3a5" d="M0 0h160v90H0z"/><path fill="#a97b57" d="M0 58h160v32H0z"/><ellipse cx="80" cy="76" rx="46" ry="7" fill="#7f5a3e"/><path fill="#f4f1ea" d="M38 40h84q-3 36-30 36H68Q41 76 38 40z"/><path fill="none" stroke="#5f8fa3" stroke-width="3" d="M41 50h78"/><ellipse cx="80" cy="40" rx="42" ry="9" fill="#b5532f"/><path fill="none" stroke="#efcf8a" stroke-width="3" stroke-linecap="round" d="M48 40q8-7 16 0t16 0 16 0 14-1M54 44q8-5 16 0t16 0 14-1"/><ellipse cx="96" cy="37" rx="9" ry="5" fill="#fff"/><circle cx="96" cy="37" r="3" fill="#f0a830"/><path stroke="#5b3a28" stroke-width="2.5" stroke-linecap="round" d="m104 34 34-24m-30 27 36-20"/></symbol>
+                    <symbol id="mt-bike" viewBox="0 0 160 90"><path fill="#dbe7df" d="M0 0h160v90H0z"/><path fill="#9dbb9a" d="M0 52q30-20 62-6t98-10v54H0z"/><path fill="#6f757b" d="M0 68h160v22H0z"/><path stroke="#e9e6da" stroke-width="2" stroke-dasharray="12 10" d="M0 80h160"/><g fill="none" stroke="#1f2a30" stroke-width="2.5"><circle cx="58" cy="66" r="12"/><circle cx="100" cy="66" r="12"/><path stroke="#c24a3a" d="m58 66 12-20h22l8 20M70 46l10 20h-22m22 0 13-20"/><path d="M66 43h9m16 3-3-8h8"/></g><path fill="#2f5d73" d="M70 42q2-16 14-18l6 8-8 8 2 12-6 2-2-10z"/><circle cx="91" cy="20" r="6" fill="#a9745a"/><path fill="#e3b23c" d="M84.5 18.5q2-7.5 8.5-7t5.5 6z"/></symbol>
+                    <symbol id="mt-city" viewBox="0 0 160 90"><path fill="#22304a" d="M0 0h160v90H0z"/><circle cx="32" cy="20" r="8" fill="#e9e3c8"/><path fill="#33456a" d="M0 40h22v50H0zm28-12h24v62H28zm66 6h26v56H94z"/><path fill="#16213a" d="M14 52h26v38H14zm42-34h28v72H56zm62 28h30v44h-30z"/><path fill="#f2c66d" d="M20 58h4v5h-4zm9 0h4v5h-4zm-9 12h4v5h-4zM62 26h5v6h-5zm11 0h5v6h-5zM62 40h5v6h-5zm0 14h5v6h-5zm11 0h5v6h-5zm0 14h5v6h-5zM124 54h5v6h-5zm12 0h5v6h-5zm0 14h5v6h-5z"/></symbol>
+                    <symbol id="mt-cat" viewBox="0 0 160 90"><path fill="#e6d8c6" d="M0 0h160v90H0z"/><path fill="#b9c9c4" d="M96 8h46v34H96z"/><path stroke="#fff" stroke-width="2" d="M119 8v34M96 25h46"/><path fill="#7d8f9b" d="M0 58q0-8 10-8h140q10 0 10 8v32H0z"/><path fill="#5d5148" d="M46 66q-6-30 22-32l34 6q18 6 16 26z"/><path fill="#5d5148" d="M38 42 40 28l8 6h8l8-6 2 14q-2 12-14 12t-14-12z"/><path fill="none" stroke="#5d5148" stroke-width="6" stroke-linecap="round" d="M116 62q18 2 16-14"/><path stroke="#efe6d8" stroke-width="1.5" stroke-linecap="round" d="M45 41q2 2 4 0m6 0q2 2 4 0"/></symbol>
+                    <symbol id="mt-plant" viewBox="0 0 160 90"><path fill="#dfe8d2" d="M0 0h160v90H0z"/><path fill="#c79f74" d="M0 70h160v20H0z"/><path fill="#b8643f" d="M58 48h44l-6 30H64zM54 42h52v9H54z"/><path fill="none" stroke="#4d7a45" stroke-width="3" d="M80 42V20"/><path fill="#5f9a53" d="M80 28Q62 32 54 16q20-4 26 12zm0-6q4-18 24-16-2 18-24 16z"/><path fill="#8b9aa3" d="M118 56h22v18h-22zM140 60l12-8 2 3-14 12z"/></symbol>
+                    <symbol id="mt-lost" viewBox="0 0 160 90"><path fill="#d8232a" d="M0 0h160v90H0z"/><path fill="#fff" fill-opacity=".28" d="M60 45-10-20h40zM60 45 90-20h30zM60 45l130-10v30zM60 45l60 70H80zM60 45 20 115h-40zM60 45-20 50V20z"/><use href="#mt-face" x="88" y="8" width="84" height="84"/><path fill="#e5202b" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" d="M64 14q20-4 30 10l7-5 1 22-21-6 7-5q-8-10-22-8z"/><text x="5" y="84" font-family="Arial Black,Impact,sans-serif" font-size="34" font-weight="900" fill="#ffe11a" stroke="#111" stroke-width="5" stroke-linejoin="round" paint-order="stroke" transform="rotate(-4 5 84)">LOST!</text></symbol>
+                    <symbol id="mt-hot" viewBox="0 0 160 90"><path fill="#ffb400" d="M0 0h160v90H0z"/><path fill="#fff" fill-opacity=".28" d="M60 45-10-20h40zM60 45 90-20h30zM60 45l130-10v30zM60 45l60 70H80zM60 45 20 115h-40zM60 45-20 50V20z"/><use href="#mt-face" x="88" y="8" width="84" height="84"/><path fill="#e5202b" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" d="M64 14q20-4 30 10l7-5 1 22-21-6 7-5q-8-10-22-8z"/><text x="5" y="82" font-family="Arial Black,Impact,sans-serif" font-size="25" font-weight="900" fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round" paint-order="stroke" transform="rotate(-5 5 82)">TOO HOT</text></symbol>
+                    <symbol id="mt-oops" viewBox="0 0 160 90"><path fill="#0b63f6" d="M0 0h160v90H0z"/><path fill="#fff" fill-opacity=".28" d="M60 45-10-20h40zM60 45 90-20h30zM60 45l130-10v30zM60 45l60 70H80zM60 45 20 115h-40zM60 45-20 50V20z"/><use href="#mt-face" x="88" y="8" width="84" height="84"/><path fill="#e5202b" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" d="M58 58q16 8 30-2l-5-7 22-2-6 21-5-7q-18 12-38 4z"/><text x="5" y="36" font-family="Arial Black,Impact,sans-serif" font-size="33" font-weight="900" fill="#ffe11a" stroke="#111" stroke-width="5" stroke-linejoin="round" paint-order="stroke" transform="rotate(-5 5 36)">OOPS!</text></symbol>
+                    <symbol id="mt-late" viewBox="0 0 160 90"><path fill="#6a1fd0" d="M0 0h160v90H0z"/><path fill="#fff" fill-opacity=".28" d="M60 45-10-20h40zM60 45 90-20h30zM60 45l130-10v30zM60 45l60 70H80zM60 45 20 115h-40zM60 45-20 50V20z"/><use href="#mt-face" x="88" y="8" width="84" height="84"/><path fill="#e5202b" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" d="M64 14q20-4 30 10l7-5 1 22-21-6 7-5q-8-10-22-8z"/><text x="5" y="82" font-family="Arial Black,Impact,sans-serif" font-size="32" font-weight="900" fill="#5dff6a" stroke="#111" stroke-width="5" stroke-linejoin="round" paint-order="stroke" transform="rotate(-4 5 82)">3 AM?!</text></symbol>
+                    <symbol id="mt-why" viewBox="0 0 160 90"><path fill="#0aa35a" d="M0 0h160v90H0z"/><path fill="#fff" fill-opacity=".28" d="M60 45-10-20h40zM60 45 90-20h30zM60 45l130-10v30zM60 45l60 70H80zM60 45 20 115h-40zM60 45-20 50V20z"/><use href="#mt-face" x="88" y="8" width="84" height="84"/><path fill="#e5202b" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" d="M58 58q16 8 30-2l-5-7 22-2-6 21-5-7q-18 12-38 4z"/><text x="5" y="36" font-family="Arial Black,Impact,sans-serif" font-size="33" font-weight="900" fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round" paint-order="stroke" transform="rotate(-4 5 36)">WHY??</text></symbol>
+                    <symbol id="mt-days" viewBox="0 0 160 90"><path fill="#111418" d="M0 0h160v90H0z"/><path fill="#fff" fill-opacity=".28" d="M60 45-10-20h40zM60 45 90-20h30zM60 45l130-10v30zM60 45l60 70H80zM60 45 20 115h-40zM60 45-20 50V20z"/><use href="#mt-face" x="88" y="8" width="84" height="84"/><path fill="#e5202b" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" d="M64 14q20-4 30 10l7-5 1 22-21-6 7-5q-8-10-22-8z"/><text x="5" y="82" font-family="Arial Black,Impact,sans-serif" font-size="23" font-weight="900" fill="#ffe11a" stroke="#111" stroke-width="5" stroke-linejoin="round" paint-order="stroke" transform="rotate(-5 5 82)">100 DAYS</text></symbol>
+                    <symbol id="mt-tall-1" viewBox="0 0 90 160"><path fill="#ff4f7b" d="M0 0h90v160H0z"/><path fill="#ffa24d" d="M0 104q45-30 90 0v56H0z"/><g fill="none" stroke="#1c1d20" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M46 70v28l-14 30m14-30 18 14-2 18M46 76 26 60l4-18m16 34 22-10 6-18"/></g><circle cx="47" cy="54" r="11" fill="#1c1d20"/></symbol>
+                    <symbol id="mt-tall-2" viewBox="0 0 90 160"><path fill="#19b5b0" d="M0 0h90v160H0z"/><path fill="#fff" d="M18 118h54v22H18zM26 94h38v24H26zM34 74h22v20H34z"/><path fill="#ff7aa8" d="M18 118h54v7q-7 6-13 0-7 6-14 0-7 6-14 0-7 6-13 0zM26 94h38v6q-6 5-12 0-7 5-14 0-6 5-12 0z"/><path stroke="#ffe11a" stroke-width="4" d="M45 74V60"/><path fill="#ff9d1c" d="M45 44q8 9 0 16-8-7 0-16z"/></symbol>
+                    <symbol id="mt-tall-3" viewBox="0 0 90 160"><path fill="#7b45e6" d="M0 0h90v160H0z"/><path fill="#5a2bbd" d="M0 118h90v42H0z"/><path fill="#e8b57c" d="M22 70q23-22 46 0l2 42q-25 16-50 0z"/><path fill="#8f5b34" d="M22 70 10 62l2 34 10-4zm46 0 12-8-2 34-10-4z"/><circle cx="36" cy="84" r="4.5" fill="#1c1d20"/><circle cx="55" cy="84" r="4.5" fill="#1c1d20"/><path fill="#1c1d20" d="M40 95h11l-5.5 6z"/><path fill="#ff7a8a" d="M42 104h8v9q-4 5-8 0z"/></symbol>
+                    <symbol id="mt-tall-4" viewBox="0 0 90 160"><path fill="#ffd91a" d="M0 0h90v160H0z"/><use href="#mt-face" x="2" y="52" width="86" height="86"/><text x="9" y="38" font-family="Arial Black,Impact,sans-serif" font-size="19" font-weight="900" fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round" paint-order="stroke" transform="rotate(-4 9 38)">PART 7</text></symbol>
+                    </svg>
+                    <div class="mt-pop">
+                        <div class="mt-head">
+                            <img class="mt-icon" src="/assets/icon.v1.png" alt="" width="52" height="52">
+                            <div><p class="mt-name" id="mt-name">MisterTube</p><p class="mt-version">v1.1.0</p></div>
+                            <button type="button" class="mt-gear" id="mt-gear" aria-expanded="true" aria-controls="mt-cards" aria-label="Settings" disabled><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6, 12,15.6z"/></svg></button>
+                        </div>
+                        <div class="mt-cards" id="mt-cards">
+                            <label class="mt-card"><span class="mt-title">Disable Comments</span><input type="checkbox" role="switch" id="mt-comments" autocomplete="off"><span class="mt-switch" aria-hidden="true"><span class="mt-knob"><svg><use href="#mt-sprout"/></svg></span></span></label>
+                            <label class="mt-card"><span class="mt-title">Shortz Block</span><input type="checkbox" role="switch" id="mt-shorts" autocomplete="off"><span class="mt-switch" aria-hidden="true"><span class="mt-knob"><svg><use href="#mt-sprout"/></svg></span></span></label>
+                            <label class="mt-card"><span class="mt-title">VidPlayz</span><input type="checkbox" role="switch" id="mt-vidplayz" autocomplete="off"><span class="mt-switch" aria-hidden="true"><span class="mt-knob"><svg><use href="#mt-sprout"/></svg></span></span></label>
+                            <label class="mt-card"><span class="mt-title">Show video frames</span><input type="checkbox" role="switch" id="mt-frames" autocomplete="off"><span class="mt-switch" aria-hidden="true"><span class="mt-knob"><svg><use href="#mt-sprout"/></svg></span></span></label>
+                        </div>
+                        <label class="mt-main"><span class="mt-title">Extension Status</span><input type="checkbox" role="switch" id="mt-main" autocomplete="off" checked><span class="mt-switch" aria-hidden="true"><span class="mt-knob"><svg><use href="#mt-sprout"/></svg></span></span></label>
+                        <p class="mt-status" data-state="active">Extension is Active</p>
+                        <p class="mt-foot">&copy; 2027 <a href="https://github.com/NextEra-Development/MisterTube-V3" target="_blank" rel="noopener noreferrer">Mister Bashyal</a></p>
+                    </div>
+                    <div class="mt-site">
+                        <div class="mt-bar">
+                            <fieldset class="mt-tabs"><legend>Page of the drawn video site</legend><label><input type="radio" name="mt-page" id="mt-on-home" autocomplete="off" checked><span>Home</span></label><label><input type="radio" name="mt-page" id="mt-on-video" autocomplete="off"><span>Video</span></label><label><input type="radio" name="mt-page" id="mt-on-list" autocomplete="off"><span>Playlist</span></label><label><input type="radio" name="mt-page" id="mt-on-short" autocomplete="off"><span>Short</span></label></fieldset>
+                            <p class="mt-label">Demo, sample data</p>
+                        </div>
+                        <div class="mt-view">
+                            <div class="mt-top" aria-hidden="true"><span class="mt-menu"></span><span class="mt-search"></span><span class="mt-round"></span></div>
+                            <div class="mt-home" aria-hidden="true">
+                                <div class="mt-side"><i></i><i></i><i></i><i></i></div>
+                                <div class="mt-grid">
+                                    <div class="mt-video"><div class="mt-thumb"><svg viewBox="0 0 160 90"><use href="#mt-hike"/><use class="mt-loud" href="#mt-lost"/></svg><b class="mt-time">12:04</b></div><i></i><i></i></div>
+                                    <div class="mt-video"><div class="mt-thumb"><svg viewBox="0 0 160 90"><use href="#mt-noodles"/><use class="mt-loud" href="#mt-hot"/></svg><b class="mt-time">8:31</b></div><i></i><i></i></div>
+                                    <div class="mt-video"><div class="mt-thumb"><svg viewBox="0 0 160 90"><use href="#mt-bike"/><use class="mt-loud" href="#mt-oops"/></svg><b class="mt-time">21:47</b></div><i></i><i></i></div>
+                                    <div class="mt-shelf"><div><p>Shorts</p><div class="mt-row"><svg viewBox="0 0 90 160"><use href="#mt-tall-1"/></svg><svg viewBox="0 0 90 160"><use href="#mt-tall-2"/></svg><svg viewBox="0 0 90 160"><use href="#mt-tall-3"/></svg><svg viewBox="0 0 90 160"><use href="#mt-tall-4"/></svg><svg viewBox="0 0 90 160"><use href="#mt-tall-2"/></svg><svg viewBox="0 0 90 160"><use href="#mt-tall-1"/></svg></div></div></div>
+                                    <div class="mt-video"><div class="mt-thumb"><svg viewBox="0 0 160 90"><use href="#mt-city"/><use class="mt-loud" href="#mt-late"/></svg><b class="mt-time">5:12</b></div><i></i><i></i></div>
+                                    <div class="mt-video"><div class="mt-thumb"><svg viewBox="0 0 160 90"><use href="#mt-cat"/><use class="mt-loud" href="#mt-why"/></svg><b class="mt-time">9:40</b></div><i></i><i></i></div>
+                                    <div class="mt-video"><div class="mt-thumb"><svg viewBox="0 0 160 90"><use href="#mt-plant"/><use class="mt-loud" href="#mt-days"/></svg><b class="mt-time">14:26</b></div><i></i><i></i></div>
+                                    <div class="mt-video"><div class="mt-thumb"><svg viewBox="0 0 160 90"><use href="#mt-noodles"/><use class="mt-loud" href="#mt-why"/></svg><b class="mt-time">6:18</b></div><i></i><i></i></div>
+                                    <div class="mt-video"><div class="mt-thumb"><svg viewBox="0 0 160 90"><use href="#mt-hike"/><use class="mt-loud" href="#mt-days"/></svg><b class="mt-time">31:05</b></div><i></i><i></i></div>
+                                    <div class="mt-video"><div class="mt-thumb"><svg viewBox="0 0 160 90"><use href="#mt-bike"/><use class="mt-loud" href="#mt-lost"/></svg><b class="mt-time">18:22</b></div><i></i><i></i></div>
+                                    <div class="mt-video"><div class="mt-thumb"><svg viewBox="0 0 160 90"><use href="#mt-plant"/><use class="mt-loud" href="#mt-oops"/></svg><b class="mt-time">7:09</b></div><i></i><i></i></div>
+                                    <div class="mt-video"><div class="mt-thumb"><svg viewBox="0 0 160 90"><use href="#mt-cat"/><use class="mt-loud" href="#mt-hot"/></svg><b class="mt-time">11:54</b></div><i></i><i></i></div>
+                                    <div class="mt-video"><div class="mt-thumb"><svg viewBox="0 0 160 90"><use href="#mt-city"/><use class="mt-loud" href="#mt-why"/></svg><b class="mt-time">4:36</b></div><i></i><i></i></div>
+                                </div>
+                            </div>
+                            <div class="mt-watch">
+                                <div class="mt-column">
+                                    <div class="mt-player">
+                                        <svg class="mt-film" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><path fill="#dbe7df" d="M0 0h160v90H0z"/><g class="mt-far"><path fill="#b4cbb4" d="M0 48q20-22 40-6t40-4 40 6 40-6 40 10 40-6 40-4 40 6 40-6v52H0z"/></g><g class="mt-near"><path fill="#8fb08c" d="M0 58q40-14 80-2t80 2 80-2 80 2v32H0z"/><path fill="#6b8f68" d="M22 58l8-20 8 20zm96 0 7-16 7 16zm64 0 8-20 8 20zm96 0 7-16 7 16z"/></g><path fill="#6f757b" d="M0 68h160v22H0z"/><path class="mt-road" stroke="#e9e6da" stroke-width="2" stroke-dasharray="12 10" d="M-22 82h204"/><g class="mt-rider"><g fill="none" stroke="#1f2a30" stroke-width="2.5"><g class="mt-wheel"><circle cx="58" cy="66" r="12"/><path stroke-width="1" d="M46 66h24M58 54v24"/></g><g class="mt-wheel"><circle cx="100" cy="66" r="12"/><path stroke-width="1" d="M88 66h24M100 54v24"/></g><path stroke="#c24a3a" d="m58 66 12-20h22l8 20M70 46l10 20h-22m22 0 13-20"/><path d="M66 43h9m16 3-3-8h8"/></g><path fill="#2f5d73" d="M70 42q2-16 14-18l6 8-8 8 2 12-6 2-2-10z"/><circle cx="91" cy="20" r="6" fill="#a9745a"/><path fill="#e3b23c" d="M84.5 18.5q2-7.5 8.5-7t5.5 6z"/></g></svg>
+                                        <div class="mt-line" aria-hidden="true"><i></i></div>
+                                        <div class="mt-controls">
+                                            <button type="button" class="mt-play" aria-label="Play the drawn video" disabled><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path class="mt-go" d="M7 4.5v15l13-7.5z"/><path class="mt-stop" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button>
+                                            <span class="mt-clock" aria-hidden="true">0:00 / 1:20</span>
+                                            <button type="button" class="mt-extra mt-speed" aria-label="Speed, now 1x" aria-expanded="false" aria-controls="mt-speeds" disabled>1x</button>
+                                            <button type="button" class="mt-extra mt-focus" aria-label="Focus mode" aria-pressed="false" disabled><svg viewBox="6 8 24 20" width="26" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M18 10C12.5 10 8 13.4 6 18c2 4.6 6.5 8 12 8s10-3.4 12-8c-2-4.6-6.5-8-12-8zm0 13a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></button>
+                                        </div>
+                                        <div class="mt-speeds" id="mt-speeds" role="group" aria-label="Speed" hidden><button type="button" data-speed="0.5" aria-pressed="false">0.5x</button><button type="button" data-speed="0.75" aria-pressed="false">0.75x</button><button type="button" data-speed="1" aria-pressed="true">1x</button><button type="button" data-speed="1.25" aria-pressed="false">1.25x</button><button type="button" data-speed="1.5" aria-pressed="false">1.5x</button><button type="button" data-speed="2" aria-pressed="false">2x</button></div>
+                                    </div>
+                                    <div class="mt-about" aria-hidden="true"><i></i><i></i></div>
+                                    <div class="mt-comments" aria-hidden="true"><div><p>Comments</p><div><i></i><i></i></div><div><i></i><i></i></div><div><i></i><i></i></div></div></div>
+                                </div>
+                                <div class="mt-rail" aria-hidden="true"><div>
+                                    <div class="mt-queue"><p>Playlist</p><div><svg viewBox="0 0 160 90"><use href="#mt-bike"/><use class="mt-loud" href="#mt-oops"/></svg><span><i></i><i></i></span></div><div><svg viewBox="0 0 160 90"><use href="#mt-hike"/><use class="mt-loud" href="#mt-lost"/></svg><span><i></i><i></i></span></div><div><svg viewBox="0 0 160 90"><use href="#mt-plant"/><use class="mt-loud" href="#mt-days"/></svg><span><i></i><i></i></span></div></div>
+                                    <div class="mt-shelf"><div><div class="mt-row"><svg viewBox="0 0 90 160"><use href="#mt-tall-3"/></svg><svg viewBox="0 0 90 160"><use href="#mt-tall-1"/></svg><svg viewBox="0 0 90 160"><use href="#mt-tall-2"/></svg></div></div></div>
+                                    <div class="mt-video"><div class="mt-thumb"><svg viewBox="0 0 160 90"><use href="#mt-city"/><use class="mt-loud" href="#mt-late"/></svg><b class="mt-time">5:12</b></div><i></i><i></i></div>
+                                    <div class="mt-video"><div class="mt-thumb"><svg viewBox="0 0 160 90"><use href="#mt-noodles"/><use class="mt-loud" href="#mt-hot"/></svg><b class="mt-time">8:31</b></div><i></i><i></i></div>
+                                    <div class="mt-video"><div class="mt-thumb"><svg viewBox="0 0 160 90"><use href="#mt-cat"/><use class="mt-loud" href="#mt-why"/></svg><b class="mt-time">9:40</b></div><i></i><i></i></div>
+                                    <div class="mt-video"><div class="mt-thumb"><svg viewBox="0 0 160 90"><use href="#mt-hike"/><use class="mt-loud" href="#mt-lost"/></svg><b class="mt-time">12:04</b></div><i></i><i></i></div>
+                                </div></div>
+                            </div>
+                            <div class="mt-short" aria-hidden="true"><svg viewBox="0 0 90 160"><use href="#mt-tall-1"/></svg><span><i></i><i></i><i></i></span></div>
+                            <p class="mt-toast" aria-hidden="true"></p>
+                        </div>
+                        <p class="mt-say" role="status">Flip a switch and this page changes.</p>
+                        <noscript><p class="mt-say">The gear, Play, Focus mode and speed need JavaScript. The switches work without it.</p></noscript>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="block switches" aria-labelledby="switches-title">
+            <div class="inner">
+                <h2 id="switches-title">Four switches</h2>
+                <ul class="big-list">
+                    <li><label class="big">
+                        <input type="checkbox" role="switch" autocomplete="off" checked aria-labelledby="does-comments" aria-describedby="does-comments-does">
+                        <span class="ball" aria-hidden="true"><svg viewBox="0 0 100 100"><svg x="17" y="15" width="66" height="37.1" viewBox="0 0 160 90"><use href="#mt-bike"/></svg><g class="was"><rect x="18" y="52" width="42" height="14" rx="5" fill="#ff4f7b"/><path fill="#ff4f7b" d="M25 65v7l7-7z"/><rect x="23" y="57.2" width="32" height="3.4" rx="1.7" fill="#fff"/><rect x="42" y="63" width="44" height="14" rx="5" fill="#7b45e6"/><path fill="#7b45e6" d="M79 76v7l-7-7z"/><rect x="47" y="68.2" width="34" height="3.4" rx="1.7" fill="#fff"/><rect x="22" y="77" width="46" height="14" rx="5" fill="#0b63f6"/><path fill="#0b63f6" d="M29 90v7l7-7z"/><rect x="27" y="82.2" width="36" height="3.4" rx="1.7" fill="#fff"/></g><g class="now"><rect x="20" y="56" width="34" height="3.4" rx="1.7" fill="#d5d9dd"/><rect x="20" y="63" width="22" height="3.4" rx="1.7" fill="#d5d9dd"/></g></svg><svg class="leaf" viewBox="0 0 24 15" aria-hidden="true" focusable="false"><use href="#mt-sprout"/></svg></span>
+                        <span class="words"><strong class="name" id="does-comments">Disable Comments</strong><span id="does-comments-does">Takes the comments off the video page. Switch it off and they come back.</span></span>
+                    </label></li>
+                    <li><label class="big">
+                        <input type="checkbox" role="switch" autocomplete="off" checked aria-labelledby="does-shorts" aria-describedby="does-shorts-does">
+                        <span class="ball" aria-hidden="true"><svg viewBox="0 0 100 100"><g class="was"><svg x="8" y="18" width="26" height="46.2" viewBox="0 0 90 160"><use href="#mt-tall-1"/></svg><svg x="37" y="18" width="26" height="46.2" viewBox="0 0 90 160"><use href="#mt-tall-4"/></svg><svg x="66" y="18" width="26" height="46.2" viewBox="0 0 90 160"><use href="#mt-tall-3"/></svg><rect x="8" y="70" width="84" height="3.4" rx="1.7" fill="#d5d9dd"/><rect x="22" y="78" width="22" height="4" rx="2" fill="#d5d9dd"/><rect x="48" y="78" width="22" height="4" rx="2" fill="#d5d9dd"/></g><g class="now"><svg x="14" y="22" width="34" height="19.1" viewBox="0 0 160 90"><use href="#mt-hike"/></svg><svg x="52" y="22" width="34" height="19.1" viewBox="0 0 160 90"><use href="#mt-cat"/></svg><rect x="14" y="44" width="28" height="3.4" rx="1.7" fill="#d5d9dd"/><rect x="52" y="44" width="24" height="3.4" rx="1.7" fill="#d5d9dd"/><svg x="14" y="53" width="34" height="19.1" viewBox="0 0 160 90"><use href="#mt-plant"/></svg><svg x="52" y="53" width="34" height="19.1" viewBox="0 0 160 90"><use href="#mt-noodles"/></svg><rect x="14" y="75" width="24" height="3.4" rx="1.7" fill="#d5d9dd"/><rect x="52" y="75" width="28" height="3.4" rx="1.7" fill="#d5d9dd"/></g></svg><svg class="leaf" viewBox="0 0 24 15" aria-hidden="true" focusable="false"><use href="#mt-sprout"/></svg></span>
+                        <span class="words"><strong class="name" id="does-shorts">Shortz Block</strong><span id="does-shorts-does">Hides Shorts, the side menu and the time stamps. A Shorts address opens the home page.</span></span>
+                    </label></li>
+                    <li><label class="big">
+                        <input type="checkbox" role="switch" autocomplete="off" checked aria-labelledby="does-vidplayz" aria-describedby="does-vidplayz-does">
+                        <span class="ball" aria-hidden="true"><svg viewBox="0 0 100 100"><g class="was"><svg x="7" y="32" width="52" height="29.2" viewBox="0 0 160 90"><use href="#mt-bike"/></svg><rect x="9" y="65" width="36" height="3.4" rx="1.7" fill="#d5d9dd"/><rect x="9" y="72" width="24" height="3.4" rx="1.7" fill="#d5d9dd"/><svg x="64" y="20" width="30" height="16.9" viewBox="0 0 160 90"><use href="#mt-late"/></svg><svg x="64" y="40" width="30" height="16.9" viewBox="0 0 160 90"><use href="#mt-hot"/></svg><svg x="64" y="60" width="30" height="16.9" viewBox="0 0 160 90"><use href="#mt-oops"/></svg></g><g class="now"><svg x="4" y="24" width="92" height="51.8" viewBox="0 0 160 90"><use href="#mt-bike"/></svg><rect x="28" y="81" width="44" height="3.4" rx="1.7" fill="#d5d9dd"/></g></svg><svg class="leaf" viewBox="0 0 24 15" aria-hidden="true" focusable="false"><use href="#mt-sprout"/></svg></span>
+                        <span class="words"><strong class="name" id="does-vidplayz">VidPlayz</strong><span id="does-vidplayz-does">A wide player without suggestions, except on a playlist. Adds Focus mode and speed.</span></span>
+                    </label></li>
+                    <li><label class="big">
+                        <input type="checkbox" role="switch" autocomplete="off" checked aria-labelledby="does-frames" aria-describedby="does-frames-does">
+                        <span class="ball" aria-hidden="true"><svg viewBox="0 0 100 100"><g class="was"><svg x="-30" y="5" width="160" height="90" viewBox="0 0 160 90"><use href="#mt-lost"/></svg><path fill="#d8232a" d="M0 0h100v5.5H0zM0 94.5h100V100H0z"/></g><g class="now"><svg x="-47" y="0" width="177.8" height="100" viewBox="0 0 160 90"><use href="#mt-hike"/></svg></g></svg><svg class="leaf" viewBox="0 0 24 15" aria-hidden="true" focusable="false"><use href="#mt-sprout"/></svg></span>
+                        <span class="words"><strong class="name" id="does-frames">Show video frames</strong><span id="does-frames-does">Swaps the designed picture for a plain frame from the video.</span></span>
+                    </label></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="block install" id="install" aria-labelledby="install-title">
+            <div class="inner">
+                <div>
+                    <h2 id="install-title">Put it in your browser</h2>
+                    <p>MisterTube is not in a browser store. You load it yourself, once.</p>
+                </div>
+                <ol class="steps">
+                    <li><p>Open <a href="https://github.com/NextEra-Development/MisterTube-V3">MisterTube on GitHub</a>, press <b>Code</b>, then <b>Download ZIP</b>. Unpack the file.</p><div class="look" aria-hidden="true"><span>Code</span><span class="to">&rsaquo;</span><span>Download ZIP</span></div><svg class="leaf" viewBox="0 0 24 15" aria-hidden="true" focusable="false"><use href="#mt-sprout"/></svg></li>
+                    <li><p>Open this address in your browser.</p><div class="look" aria-hidden="true"><span class="address">chrome://extensions</span></div><svg class="leaf" viewBox="0 0 24 15" aria-hidden="true" focusable="false"><use href="#mt-sprout"/></svg></li>
+                    <li><p>Switch on <b>Developer mode</b>.</p><div class="look" aria-hidden="true"><span>Developer mode <i class="slide"></i></span></div><svg class="leaf" viewBox="0 0 24 15" aria-hidden="true" focusable="false"><use href="#mt-sprout"/></svg></li>
+                    <li><p>Press <b>Load unpacked</b> and choose the folder <b>youtube-enhancer</b>.</p><div class="look" aria-hidden="true"><span>Load unpacked</span><span class="to">&rsaquo;</span><span>youtube-enhancer</span></div><svg class="leaf" viewBox="0 0 24 15" aria-hidden="true" focusable="false"><use href="#mt-sprout"/></svg></li>
+                    <li><p>Open YouTube and press the MisterTube icon.</p><div class="look" aria-hidden="true"><span class="tile"><img src="/assets/icon.v1.png" alt="" width="40" height="40">MisterTube</span></div><svg class="leaf" viewBox="0 0 24 15" aria-hidden="true" focusable="false"><use href="#mt-sprout"/></svg></li>
+                </ol>
+                <div class="fox" id="firefox">
+                    <h3>Firefox</h3>
+                    <p>Get MisterTube V2 and unpack it. Open <code>about:debugging</code>, then This Firefox, then Load Temporary Add-on. Choose <code>manifest.json</code> in the folder <code>youtube-enhancer</code>.</p>
+                    <p>Firefox removes it when you close the browser.</p>
+                    <a class="quiet" href="https://github.com/NextEra-Development/MisterTube-V2">MisterTube V2 on GitHub</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="block facts" aria-labelledby="facts-title">
+            <div class="inner">
+                <h2 id="facts-title" class="apart">MisterTube is not made by YouTube or Google and is not connected with them.</h2>
+                <div>
+                    <h3>Private</h3>
+                    <ul>
+                        <li>No account and no tracking.</li>
+                        <li>It works on youtube.com only.</li>
+                        <li>Your switches are saved in the browser’s own sync storage.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Limits</h3>
+                    <ul>
+                        <li>YouTube changes its pages. A switch can stop working until MisterTube is updated.</li>
+                        <li>You update it by hand.</li>
+                        <li>It is for computers, not for phones.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Open source</h3>
+                    <ul>
+                        <li>MIT licence. You can read, change and share the code.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="block end">
+        <div class="inner">
+            <img src="/assets/mister.v1.svg" alt="" width="200" height="200" loading="lazy">
+            <div>
+                <p>A project of NextEra Development.</p>
+                <ul>
+                    <li><a href="https://github.com/NextEra-Development/MisterTube-V3">MisterTube V3</a></li>
+                    <li><a href="https://github.com/NextEra-Development/MisterTube-V2">MisterTube V2 for Firefox</a></li>
+                    <li><a href="https://github.com/NextEra-Development/MisterTube-V3/blob/master/LICENSE">MIT licence</a></li>
+                    <li><a href="https://nextera.edittube.tech">NextEra Development</a></li>
+                    <li><a href="mailto:hello@edittube.tech">hello@edittube.tech</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

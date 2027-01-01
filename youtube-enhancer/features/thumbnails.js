@@ -3,15 +3,16 @@
 // auto-generated video frame. Mirrors the subs-comment.js patterns:
 // page-context only (no chrome.* APIs), visibility-gated sweeps, and an
 // idempotent cleanup that restores every saved original.
-// NOTE: mq/hqdefault.jpg is YouTube's auto-generated still frame, not an
-// exact 50% timestamp — copy elsewhere says "a frame from the middle of the
-// video", keep in mind this is an approximation, not a literal mid-point.
+// NOTE: hq720.jpg, hqdefault.jpg and mqdefault.jpg are all the uploader's own
+// design. The frames YouTube takes from the video itself are numbered 1 to 3;
+// number 2 is from around the middle.
 (function() {
   'use strict';
 
   const FRAME_BASE = 'https://i.ytimg.com/vi/';
-  const MQ = '/mqdefault.jpg';
-  const HQ_FALLBACK = '/hqdefault.jpg';
+  const FRAME = '/hq720_2.jpg'; // 1280x720, missing for some older videos
+  const FRAME_FALLBACK = '/mq2.jpg'; // 320x180
+  const MISSING_WIDTH = 120; // YouTube answers with a grey 120x90 picture when a frame is missing
 
   let observer = null;
   let intersectionObserver = null;
@@ -21,14 +22,15 @@
   let observedImgs = typeof WeakSet !== 'undefined' ? new WeakSet() : null;
   let originalOnErrorMap = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
   let initialized = false;
+  const noFrame = new Set(); // ids without any frame, such as live streams: do not ask again on every sweep
 
   // Pure helpers (also exposed for tests)
   function frameUrl(id) {
-    return FRAME_BASE + id + MQ;
+    return FRAME_BASE + id + FRAME;
   }
 
-  function hqFrameUrl(id) {
-    return FRAME_BASE + id + HQ_FALLBACK;
+  function fallbackFrameUrl(id) {
+    return FRAME_BASE + id + FRAME_FALLBACK;
   }
 
   function extractVideoId(url) {
@@ -82,14 +84,19 @@
     if (originalOnErrorMap) {
       try { originalOnErrorMap.set(img, originalOnError || null); } catch (_) {}
     }
-    let triedHq = false;
+    let triedFallback = false;
+    // A missing frame still loads as a picture, so its size is the only sign.
+    img.onload = function() {
+      if (img.naturalWidth === MISSING_WIDTH) img.onerror();
+    };
     img.onerror = function() {
-      if (!triedHq) {
-        triedHq = true;
-        img.src = hqFrameUrl(id);
+      if (!triedFallback) {
+        triedFallback = true;
+        img.src = fallbackFrameUrl(id);
         return;
       }
       // Restore original on second error.
+      noFrame.add(id);
       restoreImage(img);
       if (typeof originalOnError === 'function') {
         try { originalOnError.call(img); } catch (_) {}
@@ -120,7 +127,7 @@
       if (!currentId && srcId && srcId !== storedId && srcId !== anchorId) {
         // Sibling check: src changed externally to a different video and is
         // no longer our swapped frame for the stored id.
-        const isOurFrame = storedId && (img.src === frameUrl(storedId) || img.src === hqFrameUrl(storedId));
+        const isOurFrame = storedId && (img.src === frameUrl(storedId) || img.src === fallbackFrameUrl(storedId));
         if (!isOurFrame) currentId = srcId;
       }
       if (!currentId) return;
@@ -139,7 +146,7 @@
     if (anchor) href = anchor.href || anchor.getAttribute('href') || null;
     let id = href ? extractVideoId(href) : null;
     if (!id) id = extractVideoId(img.currentSrc || img.src || '');
-    if (!id) return; // invalid → no-op
+    if (!id || noFrame.has(id)) return; // invalid or no frame → no-op
 
     if (!isVisible(img)) return;
 
@@ -158,7 +165,7 @@
     }
     swapped.add(img);
 
-    // Two-step onerror: mqdefault → hqdefault → original.
+    // Two steps when a frame is missing: small frame, then the original.
     const originalOnError = img.onerror;
     installSwap(img, id, originalOnError);
   }
@@ -169,6 +176,7 @@
     const originalSrcset = img.dataset.originalSrcset;
     const originalSrcsetPresent = img.dataset.originalSrcsetPresent;
     if (originalSrc === undefined && originalSrcset === undefined && originalSrcsetPresent === undefined) return;
+    img.onload = null;
     if (originalOnErrorMap && originalOnErrorMap.has(img)) {
       img.onerror = originalOnErrorMap.get(img) || null;
       try { originalOnErrorMap.delete(img); } catch (_) {}
@@ -233,7 +241,7 @@
       try {
         swapImage(img);
       } catch (error) {
-        console.error('YouTube Enhancer: Error swapping thumbnail:', error);
+        console.error('MisterTube: Error swapping thumbnail:', error);
       }
     });
   }
@@ -264,7 +272,7 @@
 
   function init() {
     if (typeof window === 'undefined' || typeof document === 'undefined') {
-      console.error('YouTube Enhancer: Invalid browser environment');
+      console.error('MisterTube: Invalid browser environment');
       return cleanup;
     }
     if (initialized) return cleanup;
@@ -295,6 +303,8 @@
       }
       if (document && typeof document.addEventListener === 'function') {
         document.addEventListener('yt-navigate-finish', scheduleSweep);
+        // YouTube fills in and fades in many pictures after they are in the page.
+        document.addEventListener('load', scheduleSweep, true);
       }
       sweep();
     }
@@ -323,6 +333,7 @@
     }
     if (typeof document !== 'undefined' && document && typeof document.removeEventListener === 'function') {
       try { document.removeEventListener('yt-navigate-finish', scheduleSweep); } catch (_) {}
+      try { document.removeEventListener('load', scheduleSweep, true); } catch (_) {}
     }
     // Restore every swapped original (idempotent: cleared set = no-op).
     [...swapped].forEach((img) => restoreImage(img));
@@ -336,7 +347,7 @@
     init,
     cleanup,
     frameUrl,
-    hqFrameUrl,
+    fallbackFrameUrl,
     extractVideoId,
     _isVisible: isVisible,
     _sweep: sweep

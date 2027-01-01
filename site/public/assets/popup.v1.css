@@ -1,0 +1,314 @@
+/* The MisterTube popup.
+   The websites draw their demo popup with a copy of this file, so every rule starts at .mt-pop. */
+.mt-pop {
+    --mt-mint: #60f5ac;
+    --mt-sky: #60d5f5;
+    --mt-red: #ff9b9b;
+    --mt-dark: #1c1d20;
+    --mt-line: #8d949b;
+    --mt-soft: #c5cad0;
+
+    box-sizing: border-box;
+    width: 320px;
+    padding: 14px;
+    background: linear-gradient(135deg, #181818 0%, #202124 100%);
+    color: #ffffff;
+    font: 400 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    text-align: left;
+}
+
+.mt-pop *,
+.mt-pop *::before,
+.mt-pop *::after {
+    box-sizing: border-box;
+}
+
+.mt-pop .mt-name,
+.mt-pop .mt-version,
+.mt-pop .mt-status,
+.mt-pop .mt-foot {
+    margin: 0;
+    max-width: none;
+}
+
+/* Name, version, gear */
+.mt-pop .mt-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.mt-pop .mt-icon {
+    display: block;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: linear-gradient(160deg, var(--mt-mint), var(--mt-sky));
+}
+
+.mt-pop .mt-name {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+.mt-pop .mt-version {
+    color: var(--mt-soft);
+    font-size: 12px;
+}
+
+.mt-pop .mt-gear {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--mt-sky);
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, scale 0.18s ease;
+}
+
+.mt-pop .mt-gear svg {
+    transition: rotate 0.18s ease;
+}
+
+.mt-pop .mt-gear:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.mt-pop .mt-gear:active {
+    scale: 0.94;
+}
+
+.mt-pop .mt-gear[aria-expanded="true"] {
+    border-color: var(--mt-sky);
+}
+
+.mt-pop .mt-gear[aria-expanded="true"] svg {
+    rotate: 45deg;
+}
+
+/* Two columns of cards. The whole card is the switch. */
+.mt-pop .mt-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.mt-pop .mt-cards[hidden] {
+    display: none;
+}
+
+.mt-pop .mt-card,
+.mt-pop .mt-main {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    cursor: pointer;
+    transition: background-color 0.18s ease, opacity 0.18s ease;
+}
+
+.mt-pop .mt-card {
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 88px;
+    padding: 12px 6px;
+    text-align: center;
+}
+
+.mt-pop .mt-main {
+    justify-content: space-between;
+    min-height: 60px;
+    padding: 10px 14px;
+}
+
+.mt-pop .mt-card:hover,
+.mt-pop .mt-main:hover {
+    background: rgba(255, 255, 255, 0.11);
+}
+
+.mt-pop .mt-title {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.mt-pop .mt-main .mt-title {
+    font-size: 14px;
+}
+
+/* The real checkbox lies over the whole card. The drawn switch below it shows the state. */
+.mt-pop input {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+}
+
+.mt-pop .mt-switch {
+    position: relative;
+    display: block;
+    flex: none;
+    width: 68px;
+    height: 32px;
+    padding: 0 9px;
+    border: 2px solid var(--mt-line);
+    border-radius: 16px;
+    background: transparent;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 28px;
+    text-align: right;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.mt-pop .mt-switch::after {
+    content: "Off";
+}
+
+.mt-pop .mt-knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--mt-line);
+    transition: translate 0.18s ease, background-color 0.18s ease;
+}
+
+/* Two leaves, like the ones on the head in the icon, grow on a switch that is on */
+.mt-pop .mt-knob svg {
+    position: absolute;
+    bottom: calc(100% - 3px);
+    left: -1px;
+    width: 24px;
+    height: 15px;
+    transform: scale(0);
+    transform-origin: 50% 100%;
+    transition: transform 0.18s ease;
+}
+
+.mt-pop input:checked ~ .mt-switch {
+    border-color: var(--mt-mint);
+    background: var(--mt-mint);
+    color: var(--mt-dark);
+    text-align: left;
+}
+
+.mt-pop input:checked ~ .mt-switch::after {
+    content: "On";
+}
+
+.mt-pop input:checked ~ .mt-switch .mt-knob {
+    translate: 36px 0;
+    background: var(--mt-dark);
+}
+
+.mt-pop input:checked ~ .mt-switch .mt-knob svg {
+    transform: none;
+}
+
+.mt-pop input:disabled {
+    cursor: not-allowed;
+}
+
+.mt-pop input:disabled ~ .mt-switch,
+.mt-pop .mt-title:has(~ input:disabled) {
+    opacity: 0.45;
+}
+
+/* Keyboard */
+.mt-pop input:focus-visible {
+    border-radius: 12px;
+    outline: 3px solid var(--mt-sky);
+    outline-offset: -3px;
+    opacity: 1;
+    appearance: none;
+    background: none;
+}
+
+.mt-pop .mt-gear:focus-visible,
+.mt-pop .mt-foot a:focus-visible {
+    outline: 3px solid var(--mt-sky);
+    outline-offset: 2px;
+}
+
+/* Status line: the mark has a shape too, full for on and hollow for off */
+.mt-pop .mt-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    margin-top: 10px;
+    color: var(--mt-soft);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.mt-pop .mt-status::before {
+    content: "";
+    width: 11px;
+    height: 11px;
+    flex: none;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+}
+
+.mt-pop .mt-status[data-state="active"] {
+    color: var(--mt-mint);
+}
+
+.mt-pop .mt-status[data-state="active"]::before {
+    background: currentColor;
+}
+
+.mt-pop .mt-status[data-state="inactive"],
+.mt-pop .mt-status[data-state="error"] {
+    color: var(--mt-red);
+}
+
+.mt-pop .mt-foot {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--mt-soft);
+    font-size: 12px;
+    line-height: 44px;
+    text-align: center;
+}
+
+.mt-pop .mt-foot a {
+    display: inline-block;
+    padding: 0 4px;
+    color: var(--mt-sky);
+    text-decoration: none;
+}
+
+.mt-pop .mt-foot a:hover {
+    color: var(--mt-mint);
+    text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mt-pop * {
+        transition: none !important;
+    }
+}
